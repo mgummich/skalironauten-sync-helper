@@ -2,14 +2,14 @@
 
 > Prüffassung aus den Bereichen Aktionstage, Feiertage/Thementage und Gedenktage. Noch keine externe Quellenrecherche und keine Übernahme in `aktionstage.json`.
 
-- Eindeutige Detailseiten nach Deduplizierung: **1619**
+- Eindeutige Detailseiten nach Deduplizierung: **1618**
 - Zieljahr für variable Datumsangaben: **2026**
 
 ## Erfasste Website-Bereiche
 
-- Aktionstage: 1635 gefundene Links – https://welcher-tag-ist-heute.org/aktionstage/
-- Feiertage/Thementage: 1416 gefundene Links – https://welcher-tag-ist-heute.org/feiertage/
-- Gedenktage: 422 gefundene Links – https://welcher-tag-ist-heute.org/gedenktage/
+- Aktionstage: 1569 gefundene Links – https://welcher-tag-ist-heute.org/aktionstage/
+- Feiertage/Thementage: 1375 gefundene Links – https://welcher-tag-ist-heute.org/feiertage/
+- Gedenktage: 399 gefundene Links – https://welcher-tag-ist-heute.org/gedenktage/
 
 ## Januar
 
@@ -4473,9 +4473,6 @@
 - **24.11. – Tag der Sardine**  
   https://welcher-tag-ist-heute.org/feiertage/tag-der-sardine  
   _Website-Bereich: Feiertage/Thementage_
-- **24.11. – Tag des Lettering**  
-  https://welcher-tag-ist-heute.org/aktionstage/tag-des-lettering  
-  _Website-Bereich: Aktionstage_
 - **25.11. – Nationalfeiertag in Bosnien und Herzegowina**  
   https://welcher-tag-ist-heute.org/feiertage/bosnien-herzegowina-nationalfeiertag  
   _Website-Bereich: Feiertage/Thementage_

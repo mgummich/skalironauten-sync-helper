@@ -2,12 +2,12 @@
 
 > Automatischer Vollabgleich der Prüfliste von welcher-tag-ist-heute.org gegen die zwölf Monatsseiten des Kalenders von kuriose-feiertage.de. Matching erfolgt primär über Datum + normalisierten deutschen Namen; ähnliche Namen werden separat als mögliche Treffer ausgewiesen.
 
-- Einträge in welcher-tag-ist-heute-Prüfliste mit aufgelöstem Datum: **1615**
-- Aus kuriose-feiertage.de gelesene Kalender-Einträge: **1993**
+- Einträge in welcher-tag-ist-heute-Prüfliste mit aufgelöstem Datum: **1614**
+- Aus kuriose-feiertage.de gelesene Kalender-Einträge: **2043**
 - Sichere Treffer: **566**
 - Mögliche Namensvarianten: **52**
-- Nur bei welcher-tag-ist-heute gefunden: **997**
-- Nicht zugeordnet bei kuriose-feiertage.de: **1364**
+- Nur bei welcher-tag-ist-heute gefunden: **996**
+- Nicht zugeordnet bei kuriose-feiertage.de: **1412**
 
 ## Kontrollfall
 
@@ -2150,8 +2150,6 @@
   https://welcher-tag-ist-heute.org/feiertage/heiligabend
 - **24.12. – Tag des Weiterverschenkens**  
   https://welcher-tag-ist-heute.org/feiertage/tag-des-weiterverschenkens
-- **25.12. – Weihnachten**  
-  https://welcher-tag-ist-heute.org/feiertage/weihnachten
 - **26.12. – Tag der Geschenkboxen**  
   https://welcher-tag-ist-heute.org/feiertage/tag-der-geschenkboxen
 - **26.12. – Zweiter Weihnachtsfeiertag**  
@@ -2395,6 +2393,10 @@
   https://www.kuriose-feiertage.de/tag-der-sinnlosen-anrufbeantworter-nachrichten/
 - **30.01. – Tag des Nachbarschafts-Jodelns – Yodel for Your Neighbors Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-nachbarschafts-jodelns/
+- **31.01. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **31.01. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.01. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.01. – Grounding Page Sven Giese**  
@@ -2405,12 +2407,16 @@
   https://www.kuriose-feiertage.de/internationaler-zebra-tag/
 - **31.01. – Iss-Rosenkohl-Tag – Eat Brussels Sprouts Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/iss-rosenkohl-tag/
+- **31.01. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.01. – Sankt-Nimmerleins-Tag – der US-amerikanische Hell is Freezing over Day**  
   https://www.kuriose-feiertage.de/sankt-nimmerleins-tag/
 - **31.01. – Tag der heißen Schokolade – National Hot Chocolate Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-heissen-schokolade/
 - **31.01. – Tag des Flaschenschraubverschlusses – Twist-Off Bottle Cap Day**  
   https://www.kuriose-feiertage.de/tag-des-flaschenschraubverschlusses/
+- **31.01. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.01. – yaD drawkcaB lanoitaN ehcsinakirema-SU red – gaT-sträwkcüR**  
   https://www.kuriose-feiertage.de/yad-drawkcab-lanoitan-ehcsinakirema-red-gat-straewkcuer/
 - **01.02. – Der US-amerikanische Hula in the Coola Day zum anstehenden Winterande am 1. Februar**  
@@ -2519,7 +2525,7 @@
   https://www.kuriose-feiertage.de/international-winter-bike-to-work-day/
 - **13.02. – Kuss-Tag – der siebte Tag der Valentinswoche in Indien am 13. Februar**  
   https://www.kuriose-feiertage.de/kuss-tag-valentinswoche/
-- **13.02. – Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr**  
+- **13.02. – Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag**  
   https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/
 - **13.02. – Schuld-sind-die-anderen-Tag in den USA – National Blame Someone Else Day 2026**  
   https://www.kuriose-feiertage.de/blame-someone-else-day/
@@ -2627,12 +2633,20 @@
   https://www.kuriose-feiertage.de/tag-des-kalevala-und-der-finnischen-kultur/
 - **28.02. – Tag des Schokoladensoufflé in den USA – der National Chocolate Souffle Day**  
   https://www.kuriose-feiertage.de/tag-des-schokoladensouffle/
+- **29.02. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **29.02. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **29.02. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **29.02. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **29.02. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **29.02. – Schalttag und Schaltjahr – eine kalendarische Kuriosität am 29. Februar 2028**  
   https://www.kuriose-feiertage.de/29-februar-schalttag/
+- **29.02. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.03. – Plane-allein-zu-verreisen-Tag – Plan a Solo Vacation Day in den USA**  
   https://www.kuriose-feiertage.de/plane-alleine-zu-verreisen-tag/
 - **01.03. – Tag der Erdnussbutter-Liebhaber – National Peanut Butter Lover‘s Day in den USA**  
@@ -2717,7 +2731,7 @@
   https://www.kuriose-feiertage.de/milky-way-tag/
 - **12.03. – Tag der Popcorn-Liebhaber in den USA – National Popcorn Lover’s Day 2026**  
   https://www.kuriose-feiertage.de/tag-der-popcorn-liebhaber/
-- **13.03. – Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr**  
+- **13.03. – Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag**  
   https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/
 - **13.03. – Tag der Hühnernudelsuppe – National Chicken Noodle Soup Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-huehnernudelsuppe/
@@ -2849,14 +2863,22 @@
   https://www.kuriose-feiertage.de/international-day-of-zero-waste/
 - **31.03. – 313 – der internationale Tag des Donaldismus – Ehrentag für die Entenhausen-Forschung**  
   https://www.kuriose-feiertage.de/tag-des-donaldismus/
+- **31.03. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **31.03. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.03. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.03. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.03. – Internationaler Umarme-einen-Mediävist-Tag – International Hug a Medievalist Day**  
   https://www.kuriose-feiertage.de/international-hug-a-medievalist-day/
+- **31.03. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.03. – Tag der Wachsmalstifte am 31. März – National Crayola Crayon Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-wachsmalstifte/
+- **31.03. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.03. – World Backup Day – Internationaler Tag der Datensicherung 2026**  
   https://www.kuriose-feiertage.de/world-backup-day/
 - **01.04. – Internationaler Occhi-Tag – International Tatting Day am 1. April**  
@@ -2877,7 +2899,7 @@
   https://www.kuriose-feiertage.de/tag-der-arschkarte/
 - **03.04. – Tag der Schokoladen Mousse – National Chocolate Mousse Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-schokoladen-mousse-usa/
-- **03.04. – Welt-Murmel-Tag om Großbritanien – World Marbles Day am 3. April 2026**  
+- **03.04. – Welt-Murmel-Tag in Großbritannien – World Marbles Day am 3. April 2026**  
   https://www.kuriose-feiertage.de/welt-murmel-tag/
 - **03.04. – Welttag der Wassertiere am 3. April – World Aquatic Animal Day 2026**  
   https://www.kuriose-feiertage.de/world-aquatic-animal-day/
@@ -3067,12 +3089,18 @@
   https://www.kuriose-feiertage.de/tag-der-cracker/
 - **29.04. – Tag der Gloria Dei am 29. April – National Peace Rose Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-gloria-dei/
+- **30.04. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **30.04. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.04. – Der bundesweite Tag des Wolfes – Aktionstag in Deutschland am 30. April**  
   https://www.kuriose-feiertage.de/tag-des-wolfes/
 - **30.04. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.04. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **30.04. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **30.04. – Koninginnedag in den Niederlanden – der letzte Königinnentag 2013**  
   https://www.kuriose-feiertage.de/koninginnedag-der-niederlaendische-koeniginnentag/
 - **30.04. – Poem in your Pocket Day in den Vereinigten Staaten – 30. April 2026**  
@@ -3081,6 +3109,8 @@
   https://www.kuriose-feiertage.de/tag-der-haferflockenkekse/
 - **30.04. – Tag der Rosine – der US-amerikanische National Raisin Day am 30. April**  
   https://www.kuriose-feiertage.de/tag-der-rosine/
+- **30.04. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.05. – International Sunflower Guerrilla Gardening Day 2026**  
   https://www.kuriose-feiertage.de/international-sunflower-guerrilla-gardening-day/
 - **01.05. – Mutter-Gans-Tag – National Mother Goose Day in den USA**  
@@ -3319,20 +3349,28 @@
   https://www.kuriose-feiertage.de/tag-des-mint-julep/
 - **30.05. – Welttag der Seelöwen am 30. Mai – der internationale World Sea Lion Day 2026**  
   https://www.kuriose-feiertage.de/welttag-der-seeloewen/
+- **31.05. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
 - **31.05. – Artikuliere-vollständige-Sätze-Tag – National Speak In Complete Sentences Day in den USA**  
   https://www.kuriose-feiertage.de/artikuliere-vollstaendige-saetze-tag/
+- **31.05. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.05. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.05. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.05. – Inchies-meets-Sketchnotes-Tag in Deutschland**  
   https://www.kuriose-feiertage.de/inchies-meets-sketchnotes-tag/
+- **31.05. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.05. – Tag der Makronen – National Macaroon Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-makronen/
 - **31.05. – Tag der Weißstörche in Polen – Dzień Bociana Białego am 31. Mai**  
   https://www.kuriose-feiertage.de/tag-der-weissstoerche-in-polen/
 - **31.05. – Tag des Gehörschutzes – National Save Your Hearing Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-gehoerschutzes/
+- **31.05. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.05. – World Parrot Day – Welttag der Papageien**  
   https://www.kuriose-feiertage.de/welttag-der-papageien/
 - **01.06. – Gott-sei-Dank ist-Montag-Tag in den USA – National Thank God It’s Monday Day 2026**  
@@ -3547,14 +3585,22 @@
   https://www.kuriose-feiertage.de/tag-der-kamera/
 - **29.06. – Tag des Mandel-Buttercrunch – National Almond Buttercrunch Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-mandel-buttercrunch/
+- **30.06. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **30.06. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.06. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.06. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **30.06. – Internationaler Tag der Asteroiden – International Asteroid Day**  
   https://www.kuriose-feiertage.de/internationaler-tag-der-asteroiden/
+- **30.06. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **30.06. – Mai-Tai-Tag am 30. Juni – National Mai Tai Day in den USA**  
   https://www.kuriose-feiertage.de/mai-tai-tag/
+- **30.06. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.07. – Chicken-Wing-Tag – der US-amerikanische National und International Chicken Wing Day**  
   https://www.kuriose-feiertage.de/chicken-wing-tag/
 - **01.07. – Internationaler Witze-Tag 2026 – der International Joke Day am 1. Juli**  
@@ -3773,8 +3819,12 @@
   https://www.kuriose-feiertage.de/taschenbuch-tag/
 - **30.07. – Welttag des Schnorchelns – World Snorkeling Day**  
   https://www.kuriose-feiertage.de/welttag-des-schnorchelns/
+- **31.07. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
 - **31.07. – Black Tot Day in Großbritannien – Gedenktag der letzten offiziellen Rumration am 31. Juli 1970**  
   https://www.kuriose-feiertage.de/black-tot-day/
+- **31.07. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.07. – Ehrentag der Rettungsschwimmer – International Lifeguard Appreciation Day**  
   https://www.kuriose-feiertage.de/internationaler-ehrentag-der-rettungsschwimmer/
 - **31.07. – Ehrentag des Sysadmins – System Administrator Appreciation Day 2026**  
@@ -3785,12 +3835,16 @@
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.07. – Harry Potters Geburtstag am 31. Juli 1980**  
   https://www.kuriose-feiertage.de/harry-potters-geburtstag/
+- **31.07. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.07. – Orgasmus-Tag Großbritannien am 31. Juli – National Orgasm Day in UK**  
   https://www.kuriose-feiertage.de/national-orgasm-day-in-england/
 - **31.07. – Tag der Avocado am 31. Juli – National Avocado Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-avocado/
 - **31.07. – Tag des Mischlingshundes am 31. Juli und 2. Dezember – National Mutt Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-mischlingshundes-usa/
+- **31.07. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.07. – Uncommon Musical Instrument Awereness Day – Tag der ausgefallenen Musikinstrumente**  
   https://www.kuriose-feiertage.de/tag-der-ausgefallenen-musikinstrumente/
 - **31.07. – Unterhalte-Dich-im-Fahrstuhl-Tag in den USA – Talk In An Elevator Day 2026**  
@@ -4005,12 +4059,20 @@
   https://www.kuriose-feiertage.de/tag-der-geroesteten-marshmallows/
 - **30.08. – Tag des Slinky am 30. August – (National) Slinky Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-slinky/
+- **31.08. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **31.08. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.08. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.08. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **31.08. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.08. – Montag der rücksichtsvollen Autofahrer in den USA – Motorist Consideration Monday 2026**  
   https://www.kuriose-feiertage.de/motorist-consideration-monday/
+- **31.08. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.09. – Der bundesweite Tag des Zebrastreifens in Deutschland am 1. September**  
   https://www.kuriose-feiertage.de/tag-des-zebrastreifens/
 - **01.09. – Internationaler Tag der Primaten am 1. September – International Primate Day 2026**  
@@ -4227,6 +4289,10 @@
   https://www.kuriose-feiertage.de/michaelstag/
 - **29.09. – Tag der Biscotti – der National Biscotti Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/tag-der-biscotti/
+- **30.09. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **30.09. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.09. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.09. – Grounding Page Sven Giese**  
@@ -4235,10 +4301,14 @@
   https://www.kuriose-feiertage.de/hieronymustag-internationaler-uebersetzertag/
 - **30.09. – Internationaler Podcast-Tag – International Podcast Day am 30. September**  
   https://www.kuriose-feiertage.de/internationaler-podcast-tag/
+- **30.09. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **30.09. – Tag des Kaugummis – National Chewing Gum Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/tag-des-kaugummis/
 - **30.09. – Tag des Olivenöls Extra Vergine – National Extra Virgin Olive Oil Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-olivenoels-extra-vergine/
+- **30.09. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.10. – Internationaler Ehrentag der Waschbären – International Raccoon Appreciation Day**  
   https://www.kuriose-feiertage.de/ehrentag-der-waschbaeren/
 - **01.10. – Internationaler Tag des Kaffees – International Coffee Day am 1. Oktober**  
@@ -4359,8 +4429,6 @@
   https://www.kuriose-feiertage.de/pasta-tag-usa/
 - **17.10. – Tag der zweiten Chance – National Mulligan Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-zweiten-chance/
-- **17.10. – Tag des Likörs – National Liqueur Day in den USA**  
-  https://www.kuriose-feiertage.de/tag-des-likoers/
 - **17.10. – Tag des Musikalbums in Großbritannien – National Album Day 2026**  
   https://www.kuriose-feiertage.de/national-album-day/
 - **17.10. – Trag-auffällige-Klamotten-Tag – Wear Something Gaudy Day in den USA**  
@@ -4455,16 +4523,24 @@
   https://www.kuriose-feiertage.de/welt-lemuren-tag/
 - **30.10. – Welttag des Hörspiels – World Audio Drama Day – 30. Oktober**  
   https://www.kuriose-feiertage.de/welttag-des-hoerspiels/
+- **31.10. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
+- **31.10. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.10. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.10. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **31.10. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **31.10. – Schnitz-einen-Kürbis-Tag – National Carve a Pumpkin Day in den USA**  
   https://www.kuriose-feiertage.de/schnitz-einen-kuerbis-tag/
 - **31.10. – Steigere-Deine-übersinnlichen-Fähigkeiten-Tag – Increase Your Psychic Powers Day**  
   https://www.kuriose-feiertage.de/steigere-deine-uebersinnlichen-faehigkeiten-tag/
 - **31.10. – Tag der Türklingel – National Doorbell Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-tuerklingel/
+- **31.10. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.10. – Umarme-ein-Schaf-Tag in den USA – National Hug a Sheep Day am 31. Oktober 2026**  
   https://www.kuriose-feiertage.de/hug-a-sheep-day/
 - **31.10. – Weltspartag – World Savings Day am 31. Oktober**  
@@ -4485,7 +4561,7 @@
   https://www.kuriose-feiertage.de/welttag-der-quallen/
 - **04.11. – Nationaler Skeptikertag – National Skeptics Day in den USA**  
   https://www.kuriose-feiertage.de/nationaler-skeptikertag/
-- **04.11. – Tag der Chicken Lady – National Chicken Lady Day in den USA**  
+- **04.11. – Tag der Chicken Lady am 4. November – National Chicken Lady Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-chicken-lady-in-den-usa/
 - **04.11. – Tag der Süßigkeiten am 4. November – National Candy Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-suessigkeiten-in-den-usa/
@@ -4501,14 +4577,16 @@
   https://www.kuriose-feiertage.de/ohne-kompass-gestrandet-sein-tag/
 - **06.11. – Tag des Basketballs – der National Basketball Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/tag-des-basketballs/
-- **07.11. – Tag der Weinprobe in den USA – National Wine Tasting Day 2026**  
+- **07.11. – Tag der Weinprobe in den USA – National Wine Tasting Day am 7. November 2026**  
   https://www.kuriose-feiertage.de/tag-der-weinprobe/
-- **07.11. – Tag des Bisons in den USA – der National Bison Day 2026**  
+- **07.11. – Tag des Bisons in den USA – der National Bison Day am 7. November 2026**  
   https://www.kuriose-feiertage.de/tag-des-bisons/
 - **07.11. – Tag des Kladdkaka in Schweden – der Kladdkakans dag am 7. November**  
   https://www.kuriose-feiertage.de/tag-des-kladdkaka-in-schweden/
 - **07.11. – Umarme-einen-Bären-Tag – der US-amerikanische National Hug a Bear Day**  
   https://www.kuriose-feiertage.de/umarme-einen-baeren-tag/
+- **08.11. – Dia de los ñatitas am 8. November – der Tag der Totenschädel in Bolivien**  
+  https://www.kuriose-feiertage.de/tag-der-totenschaedel-in-bolivien/
 - **08.11. – Genügend-Zeit-Tag – der US-amerikanische National Ample Time Day**  
   https://www.kuriose-feiertage.de/genuegend-zeit-tag/
 - **08.11. – Internationaler Tag der Zungenbrecher – International Tongue Twister Day 2026**  
@@ -4519,8 +4597,6 @@
   https://www.kuriose-feiertage.de/national-harvey-wallbanger-day/
 - **08.11. – Welttag der Stadtplanung – World Town Planinng Day am 8. November**  
   https://www.kuriose-feiertage.de/world-town-planning-day/
-- **09.11. – Dia de los ñatitas am 9. November – der Tag der Totenschädel in Bolivien**  
-  https://www.kuriose-feiertage.de/tag-der-totenschaedel-in-bolivien/
 - **09.11. – Tag der Neon-Schilder am 9. November – National Neon Sign Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-neon-schilder/
 - **09.11. – Tag des ewigen Chaos – Chaos Never Dies Day in den Vereinigten Staaten**  
@@ -4537,15 +4613,17 @@
   https://www.kuriose-feiertage.de/tag-der-tagespflegen-in-deutschland/
 - **10.11. – Tag des Vanille-Cupcakes – der US-amerikanische National Vanilla Cupcake Day**  
   https://www.kuriose-feiertage.de/tag-des-vanille-cupcake/
+- **11.11. – Bass-Tag in Japan – ベースの)日 – The Bass Day als japanischer Ehrentag für den E-Bass am 11. November**  
+  https://www.kuriose-feiertage.de/bass-tag-in-japan/
 - **11.11. – Nigel Tufnel Day am 11. November – internatinaler Ehrentag der Maximum Eleveness**  
   https://www.kuriose-feiertage.de/nigel-tufnel-day/
-- **11.11. – Pepero-Tag in Südkorea – der koreanische Pepero Day**  
+- **11.11. – Pepero-Tag in Südkorea – der koreanische Pepero Day am 11. November**  
   https://www.kuriose-feiertage.de/pepero-day-in-suedkorea/
-- **11.11. – Tag der Singles in China – der chinesische Guanggun Jie**  
+- **11.11. – Tag der Singles in China – Guanggun Jie am 11. Novmeber**  
   https://www.kuriose-feiertage.de/singles-day-china/
 - **11.11. – Tag des Eisbechers am 11. November – National Sundae Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-eisbechers/
-- **11.11. – Tag des Heavy Metal am 11. November – National Metal Day in den USA**  
+- **11.11. – Tag des Heavy Metal – National Metal Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-heavy-metal/
 - **11.11. – Tag des Weckmanns oder Tag des Stutenkerls in Deutschland – 11. November und 6. Dezember**  
   https://www.kuriose-feiertage.de/tag-des-weckmanns/
@@ -4557,16 +4635,18 @@
   https://www.kuriose-feiertage.de/bring-ein-geruecht-in-umlauf-tag/
 - **13.11. – Der bundesweite Tag des Bloggens in Deutschland**  
   https://www.kuriose-feiertage.de/tag-des-bloggens/
-- **13.11. – Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr**  
+- **13.11. – Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag**  
   https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/
 - **13.11. – Sadie Hawkins Day in den USA – 13. November**  
   https://www.kuriose-feiertage.de/sadie-hawkins-day/
 - **13.11. – Welt-Nettigkeitstag – World Kindness Day am 13. November**  
   https://www.kuriose-feiertage.de/welt-nettigkeitstag/
-- **14.11. – Tag der Gewürzgurke am 14. November – National Pickle Day in den USA**  
+- **14.11. – Tag der Gewürzgurke – National Pickle Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-gewuerzgurke-usa/
 - **14.11. – Tag des Lochers – Friedrich Soennecken erhält das Patent für den Papierlocher**  
   https://www.kuriose-feiertage.de/tag-des-lochers/
+- **14.11. – Tag des Schwarzen Auges 2026 – DSA-Tag am zweiten Samstag im November**  
+  https://www.kuriose-feiertage.de/tag-des-schwarzen-auges/
 - **15.11. – Der bundesweite Tag des öffentlichen Bücherschranks in Deutschland**  
   https://www.kuriose-feiertage.de/tag-des-buecherschranks/
 - **15.11. – Tag des Gugelhupfs – der National Bundt Cake Day in den Vereinigten Staaten**  
@@ -4583,7 +4663,7 @@
   https://www.kuriose-feiertage.de/wookiee-life-day/
 - **17.11. – Tag der Butter – der US-amerikanische National Butter Day am 17. November**  
   https://www.kuriose-feiertage.de/tag-der-butter-in-den-usa/
-- **17.11. – Tag der Computermaus – US-Patetent an Douglas Engelbarter am 17. November 1970**  
+- **17.11. – Tag der Computermaus – US-Patent an Douglas Engelbart am 17. November 1970**  
   https://www.kuriose-feiertage.de/tag-der-computermaus/
 - **17.11. – Tag des selbst gebackenen Brotes – Homemade Bread Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-selbstgebackenen-brotes/
@@ -4591,7 +4671,7 @@
   https://www.kuriose-feiertage.de/mickey-mouse-day/
 - **18.11. – Skorpion-Selbsthilfetag – Married to a Scorpio Support Day in den USA**  
   https://www.kuriose-feiertage.de/skorpion-selbsthilfetag/
-- **18.11. – Tag des Apfelpunschs – National Apple Cider Day in den USA**  
+- **18.11. – Tag des Apfelpunschs am 18. November – National Apple Cider Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-apfelpunschs/
 - **18.11. – Tag des Tastentelefons – der National Push-button Phone Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-tastentelefons/
@@ -4627,6 +4707,8 @@
   https://www.kuriose-feiertage.de/tag-des-dankes-fuer-die-arbeit/
 - **23.11. – Tag des Espresso – National Espresso Day in den USA**  
   https://www.kuriose-feiertage.de/tag-des-espresso-usa/
+- **24.11. – Internationaler Tag des Lettering am 24. November**  
+  https://www.kuriose-feiertage.de/tag-des-lettering/
 - **24.11. – Tag der Gummistiefel in Deutschland am 24. November**  
   https://www.kuriose-feiertage.de/tag-der-gummistiefel/
 - **24.11. – Tag der Heimlichkeiten in Deutschland am 24. November**  
@@ -4643,7 +4725,7 @@
   https://www.kuriose-feiertage.de/national-cake-day-usa/
 - **26.11. – Welttag des nachhaltigen Verkehrswesens – World Sustainable Transport Day**  
   https://www.kuriose-feiertage.de/world-sustainable-transport-day/
-- **26.11. – Welttag des Olivenbaums – World Olive Tree Day am 26. November**  
+- **26.11. – Welttag des Olivenbaums – World Olive Tree Day 2026**  
   https://www.kuriose-feiertage.de/welttag-des-olivenbaums/
 - **27.11. – Kauf-nix-Tag in den USA – National Buy Nothing Day am 27. November 2026**  
   https://www.kuriose-feiertage.de/kauf-nix-tag/
@@ -4653,7 +4735,7 @@
   https://www.kuriose-feiertage.de/tag-der-beef-jerky-herstellung/
 - **27.11. – Tag der E-Gitarre – National Electric Guitar Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/tag-der-elektrischen-gitarre-usa/
-- **27.11. – Tag der Stecknadeln – Pins and Needles Day in den USA**  
+- **27.11. – Tag der Stecknadeln am 27. November – Pins and Needles Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-stecknadeln/
 - **27.11. – Tag des Tortenwurfs – der US-amerikanische National Pie in the Face Day**  
   https://www.kuriose-feiertage.de/tag-des-tortenwurfs/
@@ -4675,16 +4757,24 @@
   https://www.kuriose-feiertage.de/tag-des-square-dance-usa/
 - **29.11. – Welttag der Ameisenbären – World Anteater Day und World Tamandua Day 2026**  
   https://www.kuriose-feiertage.de/welttag-der-ameisenbaeren/
+- **30.11. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
 - **30.11. – Computer Security Day – der internationale Tag der Computersicherheit**  
   https://www.kuriose-feiertage.de/computer-security-day/
+- **30.11. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.11. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.11. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **30.11. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
 - **30.11. – Tag der blauen Mütze – der internationale Blue Beanie Day am 30. November**  
   https://www.kuriose-feiertage.de/tag-der-blauen-muetze-blue-beanie-day/
 - **30.11. – Tag der Mousse – der US-amerikanische National Mousse Day am 30. November**  
   https://www.kuriose-feiertage.de/tag-der-mousse-usa/
+- **30.11. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **01.12. – Der bundesweite Tag der Trinkwasserhygiene in Deutschland am 1. Dezember**  
   https://www.kuriose-feiertage.de/tag-der-trinkwasserhygiene/
 - **01.12. – Der bundesweite Tag des Adventskalenders in Deutschland am 1. Dezember**  
@@ -4781,9 +4871,7 @@
   https://www.kuriose-feiertage.de/tag-der-heissen-maronen/
 - **14.12. – Tag der Schneekugel in Deutschland – 14. Dezember**  
   https://www.kuriose-feiertage.de/tag-der-schneekugel/
-- **14.12. – Welttag des Eislaufens – der World Ice Skating Day am 14. Dezember 2025**  
-  https://www.kuriose-feiertage.de/world-ice-skating-day/
-- **14.12. – Weltweites Kerzenleuchten – Worldwide Candle Lighting Day 2025**  
+- **14.12. – Weltweites Kerzenleuchten – Worldwide Candle Lighting Day 2026**  
   https://www.kuriose-feiertage.de/worldwide-candle-lighting/
 - **15.12. – Cupcake-Tag – der US-amerikanische National Cupcake Day am 15. Dezember**  
   https://www.kuriose-feiertage.de/cupcake-tag-usa/
@@ -4819,8 +4907,8 @@
   https://www.kuriose-feiertage.de/games-day-in-grossbritannien/
 - **20.12. – Tag des Sternsingens – der US-amerikanische Go Caroling Day am 20. Dezember**  
   https://www.kuriose-feiertage.de/tag-des-sternsingens-usa/
-- **21.12. – Beginn der Rauhnächte am 21. Dezember oder 24. Dezember 2026**  
-  https://www.kuriose-feiertage.de/rauhnaechte/
+- **20.12. – Welttag des Eislaufens – der World Ice Skating Day am 20. Dezember 2026**  
+  https://www.kuriose-feiertage.de/world-ice-skating-day/
 - **21.12. – Hiwatari Matsuri – das japanische Feuerlauf-Fest am 21. Dezember 2026**  
   https://www.kuriose-feiertage.de/hiwatari-matsuri-das-japanische-feuerlauf-fest/
 - **21.12. – Nicht-das-Bett-machen-müssen-Tag – der US-amerikanische Don’t make your Bed Day**  
@@ -4841,8 +4929,6 @@
   https://www.kuriose-feiertage.de/noche-de-rabanos-mexiko/
 - **23.12. – Tag der Pfeffernüsse – National Pfeffernusse Day in den USA**  
   https://www.kuriose-feiertage.de/tag-der-pfeffernuesse-usa/
-- **24.12. – Beginn der Rauhnächte am 21. Dezember oder 24. Dezember 2026**  
-  https://www.kuriose-feiertage.de/rauhnaechte/
 - **24.12. – Fröhliche Weihnachten 2025 und Euch allen entspannte Feiertage mit Euren Lieben**  
   https://www.kuriose-feiertage.de/frohe-weihnachten/
 - **24.12. – Jólabókaflóð – die Weihnachtsbücherflut in Island am 24. Dezember**  
@@ -4895,11 +4981,19 @@
   https://www.kuriose-feiertage.de/tag-der-grossen-veraenderungen-in-letzter-minute/
 - **30.12. – Tag des Natrons – der US-amerikanische National Bicarbonate of Soda Day**  
   https://www.kuriose-feiertage.de/national-bicarbonate-of-soda-day/
+- **31.12. – Alle Themen im Überblick**  
+  https://www.kuriose-feiertage.de/themen/
 - **31.12. – Bitte-nicht-stören-Tag – der No Interruptions Day in den Vereinigten Staaten**  
   https://www.kuriose-feiertage.de/bitte-nicht-stoeren-tag/
+- **31.12. – Datenschutzerklärung**  
+  https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.12. – Entscheide-Dich-endlich-Tag – Make Up Your Mind Day in den USA**  
   https://www.kuriose-feiertage.de/entscheide-dich-endlich-tag/
 - **31.12. – Grounding Page kuriose-feiertage**  
   https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.12. – Grounding Page Sven Giese**  
   https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **31.12. – Jetzt kostenlos anmelden**  
+  https://www.kuriose-feiertage.de/newsletter/
+- **31.12. – Über das Projekt**  
+  https://www.kuriose-feiertage.de/ueber-das-projekt/

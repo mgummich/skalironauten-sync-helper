@@ -2,11 +2,11 @@
 
 > Zusammengeführt aus welcher-tag-ist-heute.org und kuriose-feiertage.de. Sichere Treffer und wahrscheinliche Namensvarianten wurden zu einem Eintrag zusammengeführt. Noch keine Übernahme in `aktionstage.json` und noch keine Recherche nach Primär-/offiziellen Quellen.
 
-- Einträge mit Datum nach Zusammenführung: **2979**
+- Einträge mit Datum nach Zusammenführung: **3026**
 - Zusammengeführte sichere Treffer: **566**
 - Zusammengeführte wahrscheinliche Namensvarianten: **52**
-- Nur welcher-tag-ist-heute: **997**
-- Nur kuriose-feiertage.de bzw. dort nicht automatisch zugeordnet: **1364**
+- Nur welcher-tag-ist-heute: **996**
+- Nur kuriose-feiertage.de bzw. dort nicht automatisch zugeordnet: **1412**
 - Ohne aufgelöstes Datum aus welcher-tag-ist-heute: **4**
 
 ## Januar
@@ -482,6 +482,10 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-croissants/ — „Tag des Croissants am 30. Januar – der US-amerikanische National Croissant Day“
 - **30.01. – Tag des Nachbarschafts-Jodelns** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-nachbarschafts-jodelns/ — „Tag des Nachbarschafts-Jodelns – Yodel for Your Neighbors Day in den USA“
+- **31.01. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **31.01. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.01. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.01. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
@@ -492,6 +496,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/internationaler-zebra-tag/ — „Internationaler Zebra-Tag – International Zebra Day am 31. Januar“
 - **31.01. – Iss-Rosenkohl-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/iss-rosenkohl-tag/ — „Iss-Rosenkohl-Tag – Eat Brussels Sprouts Day in den Vereinigten Staaten“
+- **31.01. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.01. – Lass-Kunst-dein-Herz-inspirieren-Tag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/lass-kunst-dein-herz-inspirieren-tag
 - **31.01. – Rückwärts-Tag** _(beide Quellen)_  
@@ -505,6 +511,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-strassenkinder
 - **31.01. – Tag des Flaschenschraubverschlusses** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-flaschenschraubverschlusses/ — „Tag des Flaschenschraubverschlusses – Twist-Off Bottle Cap Day“
+- **31.01. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.01. – Unabhängigkeitstag in Nauru** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/nauru-unabhaengigkeitstag
 - **31.01. – yaD drawkcaB lanoitaN ehcsinakirema-SU red** _(nur kuriose-feiertage)_  
@@ -757,7 +765,7 @@
 - **13.02. – Kuss-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/kuss-tag-valentinswoche/ — „Kuss-Tag – der siebte Tag der Valentinswoche in Indien am 13. Februar“
 - **13.02. – Rauchmeldertag** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag“
 - **13.02. – Rußiger Freitag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/russiger-freitag
 - **13.02. – Schuld-sind-die-anderen-Tag** _(nur kuriose-feiertage)_  
@@ -1046,12 +1054,20 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-schokoladensouffle/ — „Tag des Schokoladensoufflé in den USA – der National Chocolate Souffle Day“
 - **28.02. – Weltkrokettentag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/weltkrokettentag
+- **29.02. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **29.02. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **29.02. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **29.02. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **29.02. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **29.02. – Schalttag und Schaltjahr** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/29-februar-schalttag/ — „Schalttag und Schaltjahr – eine kalendarische Kuriosität am 29. Februar 2028“
+- **29.02. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 ## März
 
 - **01.03. – Balearentag** _(nur welcher-tag-ist-heute)_  
@@ -1278,7 +1294,7 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/oeffne-drinnen-einen-regenschirm-tag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/oeffne-drinnen-einen-regenschirm-tag/ — „Öffne-drinnen-einen-Regenschirm-Tag – Open Your Umbrella Indoors Day in den USA“
 - **13.03. – Rauchmeldertag** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag“
 - **13.03. – Tag der Edelsteine** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-der-edelsteine
 - **13.03. – Tag der Hühnernudelsuppe** _(nur kuriose-feiertage)_  
@@ -1615,12 +1631,18 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-bleistifts/ — „Tag des Bleistifts – der US-amerikanische National Pencil am 30. März“
 - **31.03. – 313** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-donaldismus/ — „313 – der internationale Tag des Donaldismus – Ehrentag für die Entenhausen-Forschung“
+- **31.03. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **31.03. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.03. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.03. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.03. – Internationaler Umarme-einen-Mediävist-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/international-hug-a-medievalist-day/ — „Internationaler Umarme-einen-Mediävist-Tag – International Hug a Medievalist Day“
+- **31.03. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.03. – Tag der Wachsmalstifte am 31. März** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-wachsmalstifte/ — „Tag der Wachsmalstifte am 31. März – National Crayola Crayon Day in den USA“
 - **31.03. – Tag des Bunsenbrenners** _(beide Quellen)_  
@@ -1631,6 +1653,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-eiffelturms/ — „Tag des Eiffelturms – der US-amerikanische National Eiffel Tower Day“
 - **31.03. – Tag des Wachsmalstiftes** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-wachsmalstiftes
+- **31.03. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.03. – Welt-Backup-Tag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welt-backup-tag
 - **31.03. – World Backup Day** _(nur kuriose-feiertage)_  
@@ -1691,8 +1715,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-schokoladen-mousse-usa/ — „Tag der Schokoladen Mousse – National Chocolate Mousse Day in den USA“
 - **03.04. – Tag der Schokoladenmousse** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-der-schokoladenmousse
-- **03.04. – Welt-Murmel-Tag om Großbritanien** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/welt-murmel-tag/ — „Welt-Murmel-Tag om Großbritanien – World Marbles Day am 3. April 2026“
+- **03.04. – Welt-Murmel-Tag** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/welt-murmel-tag/ — „Welt-Murmel-Tag in Großbritannien – World Marbles Day am 3. April 2026“
 - **03.04. – Welt-Party-Tag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welt-party-tag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/world-party-day/ — „Welt-Party-Tag – der internationale World Party Day – Party is the opposite of war“
@@ -2196,12 +2220,18 @@
 - **29.04. – Welttag des Tanzes** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welttag-des-tanzes
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-des-tanzes/ — „Welttag des Tanzes am 29. April – der UNESCO International Dance Day 2026“
+- **30.04. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **30.04. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.04. – Der bundesweite Tag des Wolfes** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-wolfes/ — „Der bundesweite Tag des Wolfes – Aktionstag in Deutschland am 30. April“
 - **30.04. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.04. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **30.04. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **30.04. – Koninginnedag in den Niederlanden** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/koninginnedag-der-niederlaendische-koeniginnentag/ — „Koninginnedag in den Niederlanden – der letzte Königinnentag 2013“
 - **30.04. – Poem in your Pocket Day** _(nur kuriose-feiertage)_  
@@ -2224,6 +2254,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-fuer-gewaltfreie-erziehung
 - **30.04. – Tanz in den Mai** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tanz-in-den-mai
+- **30.04. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **30.04. – Walpurgisnacht** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/walpurgisnacht
   - kuriose-feiertage: https://www.kuriose-feiertage.de/walpurgisnacht/ — „Walpurgisnacht am 30. April – Hexenbrennen in der Nacht zum 1. Mai“
@@ -2822,14 +2854,20 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-mint-julep/ — „Tag des Mint Julep am 30. Mai – National Mint Julep Day in den Vereinigten Staaten“
 - **30.05. – Welttag der Seelöwen am 30. Mai** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-der-seeloewen/ — „Welttag der Seelöwen am 30. Mai – der internationale World Sea Lion Day 2026“
+- **31.05. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
 - **31.05. – Artikuliere-vollständige-Sätze-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/artikuliere-vollstaendige-saetze-tag/ — „Artikuliere-vollständige-Sätze-Tag – National Speak In Complete Sentences Day in den USA“
+- **31.05. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.05. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.05. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.05. – Inchies-meets-Sketchnotes-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/inchies-meets-sketchnotes-tag/ — „Inchies-meets-Sketchnotes-Tag in Deutschland“
+- **31.05. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.05. – Tag der Makronen** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-makronen/ — „Tag der Makronen – National Macaroon Day in den USA“
 - **31.05. – Tag der Republik** _(nur welcher-tag-ist-heute)_  
@@ -2840,6 +2878,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-weissstoerche-in-polen/ — „Tag der Weißstörche in Polen – Dzień Bociana Białego am 31. Mai“
 - **31.05. – Tag des Gehörschutzes** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-gehoerschutzes/ — „Tag des Gehörschutzes – National Save Your Hearing Day in den USA“
+- **31.05. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.05. – Weltnichtrauchertag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/weltnichtrauchertag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/weltnichtrauchertag/ — „Weltnichtrauchertag am 31. Mai – World No Tobacco Day 2026“
@@ -3432,6 +3472,10 @@
 - **29.06. – Tag des Waffeleisens** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-waffeleisens
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-waffeleisens/ — „Tag des Waffeleisens – der US-amerikanische National Waffle Iron Day“
+- **30.06. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **30.06. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.06. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.06. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
@@ -3440,6 +3484,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/inkontinenztag
 - **30.06. – Internationaler Tag der Asteroiden** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/internationaler-tag-der-asteroiden/ — „Internationaler Tag der Asteroiden – International Asteroid Day“
+- **30.06. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **30.06. – Mai-Tai-Tag am 30. Juni** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/mai-tai-tag/ — „Mai-Tai-Tag am 30. Juni – National Mai Tai Day in den USA“
 - **30.06. – Social-Media-Tag** _(nur welcher-tag-ist-heute)_  
@@ -3447,6 +3493,8 @@
 - **30.06. – Tag des Meteors** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/tag-des-meteors
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-meteors/ — „Tag des Meteors – Meteor Day zur Erinnerung an das Tunguska-Ereignis am 30. Juni 1908“
+- **30.06. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **30.06. – Unabhängigkeitstag der Demokratische Republik Kongo** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/demokratische-republik-kongo-unabhaengigkeitstag
 ## Juli
@@ -3957,8 +4005,12 @@
 - **30.07. – Zuspätkommtag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/zuspaetkommtag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/zuspaetkommtag/ — „Der bundesweite Zuspätkommtag in Deutschland am 30. Juli“
+- **31.07. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
 - **31.07. – Black Tot Day** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/black-tot-day/ — „Black Tot Day in Großbritannien – Gedenktag der letzten offiziellen Rumration am 31. Juli 1970“
+- **31.07. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.07. – Ehrentag der Rettungsschwimmer** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/internationaler-ehrentag-der-rettungsschwimmer/ — „Ehrentag der Rettungsschwimmer – International Lifeguard Appreciation Day“
 - **31.07. – Ehrentag des Sysadmins** _(nur kuriose-feiertage)_  
@@ -3969,6 +4021,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
 - **31.07. – Harry Potters Geburtstag am 31. Juli 1980** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/harry-potters-geburtstag/
+- **31.07. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.07. – Orgasmus-Tag Großbritannien am 31. Juli** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/national-orgasm-day-in-england/ — „Orgasmus-Tag Großbritannien am 31. Juli – National Orgasm Day in UK“
 - **31.07. – Tag der ausgefallenen Musikinstrumente** _(nur welcher-tag-ist-heute)_  
@@ -3983,6 +4037,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-rangers
 - **31.07. – Tag des Systemadministrators** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-systemadministrators
+- **31.07. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.07. – Uncommon Musical Instrument Awereness Day** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-ausgefallenen-musikinstrumente/ — „Uncommon Musical Instrument Awereness Day – Tag der ausgefallenen Musikinstrumente“
 - **31.07. – Unterhalte-Dich-im-Fahrstuhl-Tag** _(nur kuriose-feiertage)_  
@@ -4460,6 +4516,10 @@
 - **30.08. – Tag des Walhais** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-walhais
   - kuriose-feiertage: https://www.kuriose-feiertage.de/internationaler-tag-des-walhais/ — „Internationaler Tag des Walhais – International Whale Shark Day 2026“
+- **31.08. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **31.08. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.08. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.08. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
@@ -4467,11 +4527,15 @@
 - **31.08. – Iss-draussen-Tag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/iss-draussen-tag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/iss-draussen-tag/ — „Iss-draußen-Tag am 31. August – der US-amerikanische Eat Outside Day“
+- **31.08. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.08. – Montag der rücksichtsvollen Autofahrer** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/motorist-consideration-monday/ — „Montag der rücksichtsvollen Autofahrer in den USA – Motorist Consideration Monday 2026“
 - **31.08. – Tag des Studentenfutters** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-studentenfutters
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-studentenfutters/ — „Tag des Studentenfutters – National Trail Mix Day in den Vereinigten Staaten“
+- **31.08. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.08. – Unabhängigkeitstag in Kirgisistan** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/kirgisistan-unabhaengigkeitstag
 - **31.08. – Unabhängigkeitstag in Malaysia** _(nur welcher-tag-ist-heute)_  
@@ -5044,6 +5108,10 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/weltherztag-world-heart-day/ — „Weltherztag 2026 – der internationale World Heart Day am 29. September“
 - **30.09. – Aktionstag gegen Glücksspielsucht** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/aktionstag-gegen-gluecksspielsucht
+- **30.09. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **30.09. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.09. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.09. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
@@ -5052,6 +5120,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/hieronymustag-internationaler-uebersetzertag/
 - **30.09. – Internationaler Podcast-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/internationaler-podcast-tag/ — „Internationaler Podcast-Tag – International Podcast Day am 30. September“
+- **30.09. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **30.09. – Stell-eine-dumme-Frage-Tag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/stell-eine-dumme-frage-tag
 - **30.09. – Tag der Blasphemie** _(nur welcher-tag-ist-heute)_  
@@ -5066,6 +5136,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-des-podcasts
 - **30.09. – Tag des Übersetzens** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-uebersetzens
+- **30.09. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 ## Oktober
 
 - **01.10. – Europäischer Tag der Depression** _(nur welcher-tag-ist-heute)_  
@@ -5398,8 +5470,6 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-tabellenkalkulation/ — „Tag der Tabellenkalkulation – National Spreadsheet Day in den USA“
 - **17.10. – Tag der zweiten Chance** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-zweiten-chance/ — „Tag der zweiten Chance – National Mulligan Day in den USA“
-- **17.10. – Tag des Likörs** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-likoers/ — „Tag des Likörs – National Liqueur Day in den USA“
 - **17.10. – Tag des Musikalbums** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/national-album-day/ — „Tag des Musikalbums in Großbritannien – National Album Day 2026“
 - **17.10. – Tag für die Beseitigung der Armut** _(nur welcher-tag-ist-heute)_  
@@ -5636,6 +5706,10 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/weltspartag
 - **30.10. – Welttag des Hörspiels** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-des-hoerspiels/ — „Welttag des Hörspiels – World Audio Drama Day – 30. Oktober“
+- **31.10. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
+- **31.10. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.10. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.10. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
@@ -5643,6 +5717,8 @@
 - **31.10. – Halloween** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/halloween
   - kuriose-feiertage: https://www.kuriose-feiertage.de/halloween/ — „Halloween am 31. Oktober – Ursprung, Geschichte und Bedeutung des Gruselfestes“
+- **31.10. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.10. – Schnitz-einen-Kürbis-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/schnitz-einen-kuerbis-tag/ — „Schnitz-einen-Kürbis-Tag – National Carve a Pumpkin Day in den USA“
 - **31.10. – Steigere-Deine-übersinnlichen-Fähigkeiten-Tag** _(nur kuriose-feiertage)_  
@@ -5654,6 +5730,8 @@
 - **31.10. – Tag der Zauberei** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/tag-der-zauberei
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-zauberei/ — „Tag der Zauberei im Gedenken an Harry Houdini – National Magic Day in den USA“
+- **31.10. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 - **31.10. – Umarme-ein-Schaf-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/hug-a-sheep-day/ — „Umarme-ein-Schaf-Tag in den USA – National Hug a Sheep Day am 31. Oktober 2026“
 - **31.10. – Weltspartag** _(nur kuriose-feiertage)_  
@@ -5722,8 +5800,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-der-quallen/ — „Welttag der Quallen – World Jellyfish Day am 3. November“
 - **04.11. – Nationaler Skeptikertag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/nationaler-skeptikertag/ — „Nationaler Skeptikertag – National Skeptics Day in den USA“
-- **04.11. – Tag der Chicken Lady** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-chicken-lady-in-den-usa/ — „Tag der Chicken Lady – National Chicken Lady Day in den USA“
+- **04.11. – Tag der Chicken Lady am 4. November** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-chicken-lady-in-den-usa/ — „Tag der Chicken Lady am 4. November – National Chicken Lady Day in den USA“
 - **04.11. – Tag der Einheit des Volkes** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/tag-der-einheit-des-volkes
 - **04.11. – Tag der Liebe** _(nur welcher-tag-ist-heute)_  
@@ -5761,16 +5839,18 @@
 - **07.11. – Tag der Oktoberrevolution** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/tag-der-oktoberrevolution
 - **07.11. – Tag der Weinprobe** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-weinprobe/ — „Tag der Weinprobe in den USA – National Wine Tasting Day 2026“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-weinprobe/ — „Tag der Weinprobe in den USA – National Wine Tasting Day am 7. November 2026“
 - **07.11. – Tag der Zartbitterschokolade mit Mandeln** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-zartbitterschokolade-mit-mandeln
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-zartbitterschokolade-mit-mandeln/ — „Tag der Zartbitterschokolade mit Mandeln – National Bittersweet Chocolate with Almonds Day“
 - **07.11. – Tag des Bisons** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-bisons/ — „Tag des Bisons in den USA – der National Bison Day 2026“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-bisons/ — „Tag des Bisons in den USA – der National Bison Day am 7. November 2026“
 - **07.11. – Tag des Kladdkaka in Schweden** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-kladdkaka-in-schweden/ — „Tag des Kladdkaka in Schweden – der Kladdkakans dag am 7. November“
 - **07.11. – Umarme-einen-Bären-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/umarme-einen-baeren-tag/ — „Umarme-einen-Bären-Tag – der US-amerikanische National Hug a Bear Day“
+- **08.11. – Dia de los ñatitas am 8. November** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-totenschaedel-in-bolivien/ — „Dia de los ñatitas am 8. November – der Tag der Totenschädel in Bolivien“
 - **08.11. – Genügend-Zeit-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/genuegend-zeit-tag/ — „Genügend-Zeit-Tag – der US-amerikanische National Ample Time Day“
 - **08.11. – Internationaler Tag der Zungenbrecher** _(nur kuriose-feiertage)_  
@@ -5794,8 +5874,6 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/ausrufung-der-deutschen-republik-durch-den-sozialdemokraten-philipp-scheidemann
 - **09.11. – Das-Chaos-nimmt-kein-Ende-Tag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/das-chaos-nimmt-kein-ende-tag
-- **09.11. – Dia de los ñatitas am 9. November** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-totenschaedel-in-bolivien/ — „Dia de los ñatitas am 9. November – der Tag der Totenschädel in Bolivien“
 - **09.11. – Gedenken an den Fall der Mauer zwischen Berlin Ost und West** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/gedenken-an-den-fall-der-mauer-zwischen-berlin-ost-und-west
 - **09.11. – Gedenken an die Reichspogromnacht** _(nur welcher-tag-ist-heute)_  
@@ -5835,6 +5913,8 @@
 - **10.11. – Welttag der Wissenschaft** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welttag-der-wissenschaft
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-der-wissenschaft/ — „Welttag der Wissenschaft – World Science Day for Peace and Development“
+- **11.11. – Bass-Tag** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/bass-tag-in-japan/ — „Bass-Tag in Japan – ベースの)日 – The Bass Day als japanischer Ehrentag für den E-Bass am 11. November“
 - **11.11. – Beginn von Karneval, Fastnacht und Fasching, um 11:11 Uhr** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/beginn-von-karneval-fastnacht-und-fasching-um-1111-uhr
 - **11.11. – Martinstag** _(nur welcher-tag-ist-heute)_  
@@ -5844,15 +5924,15 @@
 - **11.11. – Pepero Day** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/pepero-day
 - **11.11. – Pepero-Tag in Südkorea** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/pepero-day-in-suedkorea/ — „Pepero-Tag in Südkorea – der koreanische Pepero Day“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/pepero-day-in-suedkorea/ — „Pepero-Tag in Südkorea – der koreanische Pepero Day am 11. November“
 - **11.11. – Tag der Singles in China** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/singles-day-china/ — „Tag der Singles in China – der chinesische Guanggun Jie“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/singles-day-china/ — „Tag der Singles in China – Guanggun Jie am 11. Novmeber“
 - **11.11. – Tag der Unabhängigkeit in Angola** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/angola-tag-der-unabhaengigkeit
 - **11.11. – Tag des Eisbechers am 11. November** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-eisbechers/ — „Tag des Eisbechers am 11. November – National Sundae Day in den USA“
-- **11.11. – Tag des Heavy Metal am 11. November** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-heavy-metal/ — „Tag des Heavy Metal am 11. November – National Metal Day in den USA“
+- **11.11. – Tag des Heavy Metal** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-heavy-metal/ — „Tag des Heavy Metal – National Metal Day in den USA“
 - **11.11. – Tag des Origami** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-origami
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-origami/ — „Tag des Origami – der Origami Day in Japan und den USA“
@@ -5868,14 +5948,14 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/ehrentag-fuer-oma-und-opa
 - **12.11. – Hühnersuppe-für-die-Seele-Tag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/huehnersuppe-fuer-die-seele-tag
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/huehnersuppe-fuer-die-seele-tag/ — „Hühnersuppe-für-die-Seele-Tag – der US-amerikanische National Chicken Soup for the Soul Day“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/huehnersuppe-fuer-die-seele-tag/ — „Hühnersuppe-für-die-Seele-Tag – National Chicken Soup for the Soul Day in den USA“
 - **12.11. – Pizza-mit-allem-Möglichen-außer-Anchovis-belegt-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/pizza-mit-allem-moeglichen-ausser-anchovis-belegt-tag/ — „Pizza-mit-allem-Möglichen-außer-Anchovis-belegt-Tag – National Pizza with the Works Except Anchovies Day“
 - **12.11. – Tag der Happy Hour** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-happy-hour/ — „Tag der Happy Hour – National Happy Hour Day in den USA“
 - **12.11. – Tag der schlechten Wortspiele** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-schlechten-wortspiele
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-schlechten-wortspiele/ — „Tag der schlechten Wortspiele in Deutschland – 12. November“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-schlechten-wortspiele/ — „Tag der schlechten Wortspiele – kurioser Aktionstag in Deutschland – 12. November“
 - **12.11. – Welt-EDI-Tag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/welt-edi-tag
 - **13.11. – Bring-ein-Gerücht-in-Umlauf-Tag** _(nur kuriose-feiertage)_  
@@ -5885,7 +5965,7 @@
 - **13.11. – Freitag der 13.** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/freitag-der-13
 - **13.11. – Rauchmeldertag** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – an jedem Freitag, den 13. im Jahr“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauchmeldertag-in-deutschland/ — „Rauchmeldertag in Deutschland 2026 – bundesweiter Aktionstag“
 - **13.11. – Sadie Hawkins Day** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/sadie-hawkins-day/ — „Sadie Hawkins Day in den USA – 13. November“
 - **13.11. – Welt-Nettigkeitstag** _(nur kuriose-feiertage)_  
@@ -5894,12 +5974,14 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/weltnettigkeitstag
 - **14.11. – Tag der eingelegten Gurke** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-eingelegten-gurke
-- **14.11. – Tag der Gewürzgurke am 14. November** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-gewuerzgurke-usa/ — „Tag der Gewürzgurke am 14. November – National Pickle Day in den USA“
+- **14.11. – Tag der Gewürzgurke** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-gewuerzgurke-usa/ — „Tag der Gewürzgurke – National Pickle Day in den USA“
 - **14.11. – Tag der OP-Schwester** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-op-schwester
 - **14.11. – Tag des Lochers** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-lochers/ — „Tag des Lochers – Friedrich Soennecken erhält das Patent für den Papierlocher“
+- **14.11. – Tag des Schwarzen Auges 2026** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-schwarzen-auges/ — „Tag des Schwarzen Auges 2026 – DSA-Tag am zweiten Samstag im November“
 - **14.11. – Tag des Zungenbrechers** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-zungenbrechers
 - **14.11. – Weltdiabetestag** _(beide Quellen)_  
@@ -5950,7 +6032,7 @@
 - **17.11. – Tag der Butter** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-butter-in-den-usa/ — „Tag der Butter – der US-amerikanische National Butter Day am 17. November“
 - **17.11. – Tag der Computermaus** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-computermaus/ — „Tag der Computermaus – US-Patetent an Douglas Engelbarter am 17. November 1970“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-computermaus/ — „Tag der Computermaus – US-Patent an Douglas Engelbart am 17. November 1970“
 - **17.11. – Tag des hausgemachten Brots** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-hausgemachten-brots
 - **17.11. – Tag des selbst gebackenen Brotes** _(nur kuriose-feiertage)_  
@@ -5973,8 +6055,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/skorpion-selbsthilfetag/ — „Skorpion-Selbsthilfetag – Married to a Scorpio Support Day in den USA“
 - **18.11. – Tag der Republik in Lettland** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/lettland-tag-der-republik
-- **18.11. – Tag des Apfelpunschs** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-apfelpunschs/ — „Tag des Apfelpunschs – National Apple Cider Day in den USA“
+- **18.11. – Tag des Apfelpunschs am 18. November** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-apfelpunschs/ — „Tag des Apfelpunschs am 18. November – National Apple Cider Day in den USA“
 - **18.11. – Tag des Okkultismus** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-okkultismus
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-okkultismus-usa/ — „Tag des Okkultismus – der US-amerikanische National Occult Day am 18. November“
@@ -6003,7 +6085,7 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-der-ameisenbaeren/ — „Welttag der Ameisenbären – World Anteater Day und World Tamandua Day 2026“
 - **19.11. – Welttoilettentag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welttoilettentag
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/welttoilettentag-world-toilet-day/ — „Welttoilettentag am 19. November – World Toilet Day 2026“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/welttoilettentag-world-toilet-day/ — „Welttoilettentag am 19. November – der internationale World Toilet Day 2026“
 - **20.11. – Der schöne Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/der-schoene-tag/ — „Der schöne Tag – der US-amerikanische Beautiful Day am 20. November“
 - **20.11. – Gib-Deinem-Computer-einen-Namen-Tag** _(nur kuriose-feiertage)_  
@@ -6068,6 +6150,8 @@
 - **24.11. – Feier-dein-einzigartiges-Talent-Tag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/feier-dein-einzigartiges-talent-tag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/feier-dein-einzigartiges-talent-tag/ — „Feier-dein-einzigartiges-Talent-Tag – Celebrate Your Unique Talent Day in den USA“
+- **24.11. – Internationaler Tag des Lettering am 24. November** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-lettering/
 - **24.11. – Tag der Evolution** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-evolution
 - **24.11. – Tag der Gummistiefel** _(nur kuriose-feiertage)_  
@@ -6077,9 +6161,6 @@
 - **24.11. – Tag der Sardine** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-der-sardine
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-sardinen/ — „Tag der Sardinen – National Sardines Day in den USA“
-- **24.11. – Tag des Lettering** _(beide Quellen)_  
-  - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-des-lettering
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-lettering/ — „Internationaler Tag des Lettering am 24. November“
 - **24.11. – Walross-Tag in Russland am 24. November** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/walross-tag/
 - **25.11. – Einkäufe-Erinnerungstag** _(nur kuriose-feiertage)_  
@@ -6108,7 +6189,7 @@
 - **26.11. – Welttag des nachhaltigen Verkehrswesens** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/world-sustainable-transport-day/ — „Welttag des nachhaltigen Verkehrswesens – World Sustainable Transport Day“
 - **26.11. – Welttag des Olivenbaums** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-des-olivenbaums/ — „Welttag des Olivenbaums – World Olive Tree Day am 26. November“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-des-olivenbaums/ — „Welttag des Olivenbaums – World Olive Tree Day 2026“
 - **27.11. – Black Friday** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/black-friday
 - **27.11. – Kauf-nix-Tag** _(nur kuriose-feiertage)_  
@@ -6121,8 +6202,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-beef-jerky-herstellung/ — „Tag der Beef Jerky-Herstellung – National Craft Jerky Day in den USA“
 - **27.11. – Tag der E-Gitarre** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-elektrischen-gitarre-usa/ — „Tag der E-Gitarre – National Electric Guitar Day in den Vereinigten Staaten“
-- **27.11. – Tag der Stecknadeln** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-stecknadeln/ — „Tag der Stecknadeln – Pins and Needles Day in den USA“
+- **27.11. – Tag der Stecknadeln am 27. November** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-stecknadeln/ — „Tag der Stecknadeln am 27. November – Pins and Needles Day in den USA“
 - **27.11. – Tag des Streichholzes** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/tag-des-streichholzes
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-streichholzes/ — „Tag des Streichholzes zu Ehren von John Walker – 27. November“
@@ -6169,6 +6250,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/welttag-der-ameisenbaeren/ — „Welttag der Ameisenbären – World Anteater Day und World Tamandua Day 2026“
 - **29.11. – Welttag der Solidarität mit dem palästinensischen Volk** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/welttag-der-solidaritaet-mit-dem-palaestinensischen-volk
+- **30.11. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
 - **30.11. – Bleib-Zuhause-weil-es-Dir-gut-geht-Tag** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/bleib-zuhause-weil-es-dir-gut-geht-tag
   - kuriose-feiertage: https://www.kuriose-feiertage.de/bleib-zuhause-weil-es-dir-gut-geht-tag/ — „Bleib-Zuhause-weil-es-Dir-gut-geht-Tag – Stay Home Because You’re Well Day in den USA“
@@ -6176,10 +6259,14 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/computer-security-day/ — „Computer Security Day – der internationale Tag der Computersicherheit“
 - **30.11. – Cyber Monday** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/cyber-monday
+- **30.11. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **30.11. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **30.11. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **30.11. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **30.11. – Nationalfeiertag in Barbados** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/barbados-nationalfeiertag
 - **30.11. – Tag der blauen Mütze** _(nur kuriose-feiertage)_  
@@ -6188,6 +6275,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-computersicherheit
 - **30.11. – Tag der Mousse** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-mousse-usa/ — „Tag der Mousse – der US-amerikanische National Mousse Day am 30. November“
+- **30.11. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 ## Dezember
 
 - **01.12. – Der bundesweite Tag der Trinkwasserhygiene** _(nur kuriose-feiertage)_  
@@ -6433,10 +6522,8 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-heissen-maronen/ — „Tag der heißen Maronen – Roast Chestnuts Day in den USA“
 - **14.12. – Tag der Schneekugel** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-schneekugel/ — „Tag der Schneekugel in Deutschland – 14. Dezember“
-- **14.12. – Welttag des Eislaufens** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/world-ice-skating-day/ — „Welttag des Eislaufens – der World Ice Skating Day am 14. Dezember 2025“
 - **14.12. – Weltweites Kerzenleuchten** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/worldwide-candle-lighting/ — „Weltweites Kerzenleuchten – Worldwide Candle Lighting Day 2025“
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/worldwide-candle-lighting/ — „Weltweites Kerzenleuchten – Worldwide Candle Lighting Day 2026“
 - **15.12. – Cupcake-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/cupcake-tag-usa/ — „Cupcake-Tag – der US-amerikanische National Cupcake Day am 15. Dezember“
 - **15.12. – Esperantobuchtag** _(nur welcher-tag-ist-heute)_  
@@ -6521,8 +6608,8 @@
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/aktionstage/tag-der-menschlichen-solidaritaet
 - **20.12. – Tag des Sternsingens** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-des-sternsingens-usa/ — „Tag des Sternsingens – der US-amerikanische Go Caroling Day am 20. Dezember“
-- **21.12. – Beginn der Rauhnächte am 21. Dezember oder 24. Dezember 2026** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauhnaechte/
+- **20.12. – Welttag des Eislaufens** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/world-ice-skating-day/ — „Welttag des Eislaufens – der World Ice Skating Day am 20. Dezember 2026“
 - **21.12. – Dalek-Gedenktag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/gedenktage/dalek-gedenktag
 - **21.12. – Hiwatari Matsuri** _(nur kuriose-feiertage)_  
@@ -6569,8 +6656,6 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/noche-de-rabanos-mexiko/ — „Nacht der Radieschen – die mexikanische Noche de Rábanos“
 - **23.12. – Tag der Pfeffernüsse** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/tag-der-pfeffernuesse-usa/ — „Tag der Pfeffernüsse – National Pfeffernusse Day in den USA“
-- **24.12. – Beginn der Rauhnächte am 21. Dezember oder 24. Dezember 2026** _(nur kuriose-feiertage)_  
-  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauhnaechte/
 - **24.12. – Fröhliche Weihnachten 2025 und Euch allen entspannte Feiertage mit Euren Lieben** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/frohe-weihnachten/
 - **24.12. – Heiligabend** _(nur welcher-tag-ist-heute)_  
@@ -6587,8 +6672,9 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/no-l-day-oder-tag-ohne-l/ — „Der Tag ohne L – A’Phabet Day oder No “L” Day in den Vereinigten Staaten“
 - **25.12. – Kürbiskuchen-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/kuerbiskuchen-tag/ — „Kürbiskuchen-Tag – National Pumpkin Pie Day in den Vereinigten Staaten“
-- **25.12. – Weihnachten** _(nur welcher-tag-ist-heute)_  
+- **25.12. – Weihnachten** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/weihnachten
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/rauhnaechte/ — „Beginn der Rauhnächte am 21. Dezember oder zu Weihnachten 2026“
 - **26.12. – Tag der Geschenkboxen** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/tag-der-geschenkboxen
 - **26.12. – Tag der Jammerlappen** _(nur kuriose-feiertage)_  
@@ -6650,17 +6736,25 @@
   - kuriose-feiertage: https://www.kuriose-feiertage.de/national-bicarbonate-of-soda-day/ — „Tag des Natrons – der US-amerikanische National Bicarbonate of Soda Day“
 - **30.12. – Unabhängigkeitstag** _(nur welcher-tag-ist-heute)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/botswana-unabhaengigkeitstag
+- **31.12. – Alle Themen im Überblick** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/themen/
 - **31.12. – Bitte-nicht-stören-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/bitte-nicht-stoeren-tag/ — „Bitte-nicht-stören-Tag – der No Interruptions Day in den Vereinigten Staaten“
+- **31.12. – Datenschutzerklärung** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/datenschutz/#newsletter
 - **31.12. – Entscheide-Dich-endlich-Tag** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/entscheide-dich-endlich-tag/ — „Entscheide-Dich-endlich-Tag – Make Up Your Mind Day in den USA“
 - **31.12. – Grounding Page kuriose-feiertage** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/kuriose-feiertage-grounding.html
 - **31.12. – Grounding Page Sven Giese** _(nur kuriose-feiertage)_  
   - kuriose-feiertage: https://www.kuriose-feiertage.de/grounding/sven-giese.html
+- **31.12. – Jetzt kostenlos anmelden** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/newsletter/
 - **31.12. – Silvester** _(beide Quellen)_  
   - welcher-tag-ist-heute: https://welcher-tag-ist-heute.org/feiertage/silvester
   - kuriose-feiertage: https://www.kuriose-feiertage.de/silvester/ — „Silvester – 31. Dezember – der letzte Tag des Jahres 2026“
+- **31.12. – Über das Projekt** _(nur kuriose-feiertage)_  
+  - kuriose-feiertage: https://www.kuriose-feiertage.de/ueber-das-projekt/
 
 ## Datum nicht aufgelöst
 
