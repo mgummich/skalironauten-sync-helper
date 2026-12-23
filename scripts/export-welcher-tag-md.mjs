@@ -31,16 +31,15 @@ async function get(url, tries = 3) {
   }
 }
 
+const ENTITIES = { amp: '&', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
+
+// Single pass, so a decoded '&' is never decoded again (&amp;quot; -> &quot;).
 function ent(s) {
-  return s
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ').replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&uuml;/g, 'ü')
-    .replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Uuml;/g, 'Ü').replace(/&szlig;/g, 'ß')
-    .replace(/&#(\d+);/g, (_, x) => String.fromCodePoint(+x));
+  return s.replace(/&(#\d+|[A-Za-z]+);/g, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENTITIES[e] ?? m));
 }
 
 function text(html) {
-  return ent(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
+  return ent(html.replace(/<script[\s\S]*?<\/script[^>]*>/gi, ' ').replace(/<style[\s\S]*?<\/style[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ').trim();
 }
 

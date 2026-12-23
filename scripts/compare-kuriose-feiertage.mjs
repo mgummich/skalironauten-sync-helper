@@ -23,10 +23,11 @@ async function get(url, tries = 3) {
   }
 }
 
+const ENTITIES = { amp: '&', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
+
+// Single pass, so a decoded '&' is never decoded again (&amp;quot; -> &quot;).
 function ent(s) {
-  return s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&nbsp;/g,' ')
-    .replace(/&auml;/g,'ä').replace(/&ouml;/g,'ö').replace(/&uuml;/g,'ü').replace(/&Auml;/g,'Ä').replace(/&Ouml;/g,'Ö').replace(/&Uuml;/g,'Ü').replace(/&szlig;/g,'ß')
-    .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n));
+  return s.replace(/&(#\d+|[A-Za-z]+);/g, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENTITIES[e] ?? m));
 }
 function text(s) { return ent(s.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim(); }
 function norm(s) {
@@ -65,7 +66,7 @@ function parseUnresolved(md) {
 }
 
 function parseKuriose(html, month) {
-  const cleaned=html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+  const cleaned=html.replace(/<script[\s\S]*?<\/script[^>]*>/gi,' ').replace(/<style[\s\S]*?<\/style[^>]*>/gi,' ');
   const tokenRe=/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>|<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let day=null; const out=[]; const seen=new Set();
   for(const m of cleaned.matchAll(tokenRe)) {
