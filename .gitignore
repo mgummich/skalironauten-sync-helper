@@ -21,3 +21,8 @@ Thumbs.db
 # Temporary test outputs
 playwright-report/
 test-results/
+
+# Local agent/tool state
+.claude/.headroom_wrap_settings.lock
+.playwright-mcp/
+.serena/
