@@ -84,5 +84,7 @@ jobs:
           git add $files
           git commit -m 'data: refresh action days from reviewed sources [skip ci]'
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
-          # Pushes made with GITHUB_TOKEN start no workflows, so deploy explicitly.
-          gh workflow run pages.yml --ref main
+          # Pushes made with GITHUB_TOKEN start no workflows, so deploy explicitly on main.
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            gh workflow run pages.yml --ref main
+          fi

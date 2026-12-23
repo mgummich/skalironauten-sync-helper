@@ -3,11 +3,18 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc --noEmit",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "data:export": "node scripts/export-welcher-tag-md.mjs",
+    "data:compare": "node scripts/compare-kuriose-feiertage.mjs",
+    "data:update": "node scripts/update-aktionstage-from-review.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

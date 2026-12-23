@@ -28,12 +28,14 @@ src/
 
 ### `data/` — pure logic
 
-Reads `aktionstage.json` (930 items) without mutating it and builds an in-memory
-index keyed by month/day (`dataLoader.ts`). `normalizeRegion.ts` cleans up the 227
-scraped region names. `dateUtils.ts` owns the calendar rules: a workday is Mon–Fri
-minus the bundesweite Feiertage (Easter computed via the anonymous Gregorian
-algorithm), and first-workday-of-week / -month derive from that. `storage.ts` is
-the only place storage keys are created.
+Reads `aktionstage.json` (3,353 items, pre-normalized across 220 regions) without
+mutating it and builds an in-memory index keyed by month/day plus a lowercase search
+string (`dataLoader.ts`). `normalizeRegion.ts` cleans up scraped Wikipedia flag
+alt-text artifacts. `dateUtils.ts` owns the calendar rules (using cached singleton
+`Intl.DateTimeFormat` instances): a workday is Mon–Fri minus the bundesweite
+Feiertage (Easter computed via the anonymous Gregorian algorithm), and
+first-workday-of-week / -month derive from that. `storage.ts` is the only place
+storage keys are created. `urlUtils.ts` validates external `http(s)` links.
 
 ### `mood/` — images and their history
 
@@ -44,10 +46,12 @@ the only place storage keys are created.
   (= filename without extension) is the stable identity that gets persisted.
 - `moodLibrary.ts` — merges the built-in images with uploaded ones into a single
   alphabetical list, and derives usage from the saved `mood:*` entries.
-  `initMoodLibrary()` runs once before the first render: it rewrites stored ids
-  that still use the pre-rename filenames (via `originalFile`), turns the
-  uploaded blobs into object URLs and drops orphans, so `getMoodImageUrl(id)`
-  can stay synchronous everywhere else.
+  `initMoodLibrary()` runs once before the first render: it migrates stored ids
+  that still use pre-rename filenames (via `originalFile`), short-circuits without
+  opening IndexedDB when no custom uploads exist, and otherwise hydrates uploaded
+  blobs into object URLs in a single cursor transaction while dropping orphans, so
+  `getMoodImageUrl(id)` stays synchronous everywhere else. `removeMoodImage(id)`
+  deletes a user-uploaded image, its IndexedDB blob, and pending draw/pick references.
 - `moodBlobs.ts` — a ~30-line IndexedDB wrapper (`sync-helper` / `moodBlobs`).
   Uploaded images are far too large for `localStorage`; only their blobs go here.
 - `moodManager.ts` — draws an image per dialog open, preferring never-used ones and
@@ -70,9 +74,10 @@ suggestion; `Herunterladen` and `Bild kopieren` hand the image to the Teams chat
 ### `calendar/` — dates at a glance
 
 Mobile: one month per screen with a month/year jump. Desktop: twelve months for
-the current or next year. Search, category chips and a searchable region picker; the per-cell
-counts respect the active filters. The day detail sheet hands a date plus an entry
-index back to the daily view.
+the current or next year. Search, category chips and a searchable region picker; both per-cell counts and the
+day detail sheet respect active filters (with a one-click toggle to reveal unfiltered
+entries of that day). The day detail sheet hands a date plus the original unfiltered
+entry index back to the daily view.
 
 ### `ui/` — shell and design tokens
 
@@ -130,6 +135,28 @@ inputs, cards, focus ring) as string constants so Tailwind picks them up.
 - `vite.config.ts` sets `base: './'` so the build works both under
   `user.github.io/repo/` and on a custom domain, and injects a
   `Content-Security-Policy` meta tag into production builds
-  (`default-src 'self'`; `img-src` additionally `blob:` for the object URLs of
-  uploaded images). The dev server skips the CSP — HMR and Fast Refresh need
-  inline scripts.
+  (`default-src 'self'`; `img-src` and `connect-src` additionally allow `blob:` so
+  uploaded images can be displayed, copied as PNG, and downloaded). Static JSON
+  datasets (`aktionstage.json`, `mood-scales.json`) split into a separate `data`
+  chunk so app-code updates don't invalidate cached datasets. The dev server skips
+  the CSP — HMR and Fast Refresh need inline scripts.
+
+---
+
+## 5. Monthly data refresh pipeline (`scripts/`)
+
+`.github/workflows/update-action-days.yml` runs on the 1st of each month using a
+two-job split-privilege model (`import` runs untrusted npm/scraper code with
+`contents: read` and uploads an artifact; `publish` runs no npm code, unpacks outside
+the workspace, validates regular files, commits, and triggers `pages.yml` on `main`):
+
+1. `scripts/export-welcher-tag-md.mjs` (`npm run data:export`) — crawls
+   `welcher-tag-ist-heute.org` into `aktionstage_welcher_tag_pruefung.md`.
+2. `scripts/compare-kuriose-feiertage.mjs` (`npm run data:compare`) — cross-checks
+   against `kuriose-feiertage.de` into `aktionstage_kuriose_feiertage_abgleich.md`
+   and `aktionstage_gesamt_pruefung.md`.
+3. `scripts/update-aktionstage-from-review.mjs` (`npm run data:update`) — merges new
+   entries into `aktionstage.json` while preserving curated entries and filtering out
+   footer/site-page URLs.
+
+Shared hardened utilities live in `scripts/lib/{html,http,match}.mjs`.

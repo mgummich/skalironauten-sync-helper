@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { Search, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { MonthGrid } from './MonthGrid';
 import { DayDetailModal } from './DayDetailModal';
@@ -24,11 +24,11 @@ const thisMonth = () => {
 
 export const CalendarView = ({ onShowInStandup }: Props) => {
   const [filters, setFiltersState] = useState<Filters>(() => getUi().filters);
+  const deferredFilters = useDeferredValue(filters);
   const [month, setMonthState] = useState(() => {
     const saved = getUi().calendarMonth;
     return MONTHS.includes(saved) ? saved : MONTHS.includes(thisMonth()) ? thisMonth() : MONTHS[0];
   });
-  const [year, setYear] = useState(() => Number(month.slice(0, 4)));
   const [inspect, setInspect] = useState<Date | null>(null);
   const [regionOpen, setRegionOpen] = useState(false);
 
@@ -41,14 +41,18 @@ export const CalendarView = ({ onShowInStandup }: Props) => {
     setMonthState(m);
     patchUi({ calendarMonth: m });
   };
+
   const monthIdx = MONTHS.indexOf(month);
-  const [mY, mM] = month.split('-').map(Number);
+  const [year, mM] = month.split('-').map(Number);
+
+  const setYear = (nextYear: number) => {
+    const candidate = `${nextYear}-${String(mM).padStart(2, '0')}`;
+    if (MONTHS.includes(candidate)) setMonth(candidate);
+  };
+
   const jumpToday = () => {
     const t = thisMonth();
-    if (MONTHS.includes(t)) {
-      setMonth(t);
-      setYear(Number(t.slice(0, 4)));
-    }
+    if (MONTHS.includes(t)) setMonth(t);
   };
 
   const categoryChip = (value: string, label: string) => (
@@ -90,7 +94,7 @@ export const CalendarView = ({ onShowInStandup }: Props) => {
     </button>
   );
 
-  const gridProps = { filters, selectedDate: inspect, onSelectDay: setInspect };
+  const gridProps = { filters: deferredFilters, selectedDate: inspect, onSelectDay: setInspect };
 
   return (
     <div>
@@ -106,12 +110,18 @@ export const CalendarView = ({ onShowInStandup }: Props) => {
         </div>
 
         <div className="mt-4 flex items-center justify-between">
-          <button type="button" aria-label="Vormonat" disabled={monthIdx === 0} onClick={() => setMonth(MONTHS[monthIdx - 1])} className={cx('h-11 w-11', BTN_TERTIARY)}>
+          <button
+            type="button"
+            aria-label="Vormonat"
+            disabled={monthIdx === 0}
+            onClick={() => setMonth(MONTHS[monthIdx - 1])}
+            className={cx('h-11 w-11', BTN_TERTIARY)}
+          >
             <ChevronLeft className="h-5 w-5" aria-hidden />
           </button>
           <div className="relative">
             <span className="inline-flex h-11 items-center gap-1 px-3 text-lg font-semibold" aria-hidden>
-              {getGermanMonth(mM - 1)} {mY} <ChevronDown className="h-5 w-5" />
+              {getGermanMonth(mM - 1)} {year} <ChevronDown className="h-5 w-5" />
             </span>
             <select
               aria-label="Monat und Jahr wählen"
@@ -129,13 +139,19 @@ export const CalendarView = ({ onShowInStandup }: Props) => {
               })}
             </select>
           </div>
-          <button type="button" aria-label="Nächster Monat" disabled={monthIdx === MONTHS.length - 1} onClick={() => setMonth(MONTHS[monthIdx + 1])} className={cx('h-11 w-11', BTN_TERTIARY)}>
+          <button
+            type="button"
+            aria-label="Nächster Monat"
+            disabled={monthIdx === MONTHS.length - 1}
+            onClick={() => setMonth(MONTHS[monthIdx + 1])}
+            className={cx('h-11 w-11', BTN_TERTIARY)}
+          >
             <ChevronRight className="h-5 w-5" aria-hidden />
           </button>
         </div>
 
         <div className="mt-3">
-          <MonthGrid year={mY} monthIndex={mM - 1} size="mobile" {...gridProps} />
+          <MonthGrid year={year} monthIndex={mM - 1} size="mobile" {...gridProps} />
         </div>
         <Legend compact />
         <button type="button" onClick={jumpToday} className={cx('mt-4 h-11 w-full font-semibold', BTN_TERTIARY)}>
@@ -190,7 +206,7 @@ export const CalendarView = ({ onShowInStandup }: Props) => {
         <Legend />
       </div>
 
-      {inspect && <DayDetailModal date={inspect} onClose={() => setInspect(null)} onShowInStandup={onShowInStandup} />}
+      {inspect && <DayDetailModal date={inspect} filters={filters} onClose={() => setInspect(null)} onShowInStandup={onShowInStandup} />}
       {regionOpen && <RegionPicker value={filters.region} onChange={(region) => setFilters({ region })} onClose={() => setRegionOpen(false)} />}
     </div>
   );

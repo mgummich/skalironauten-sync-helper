@@ -1,3 +1,10 @@
+// Singleton Intl formatters avoid ~400 formatter instantiations per 12-month Calendar render.
+const FMT_LONG = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const FMT_NO_WEEKDAY = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const FMT_WEEKDAY = new Intl.DateTimeFormat('de-DE', { weekday: 'long' });
+const FMT_MONTH = new Intl.DateTimeFormat('de-DE', { month: 'long' });
+const FMT_DAY_MONTH_LONG = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+
 export function formatDateToISO(date: Date): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -12,20 +19,25 @@ export function parseISODate(isoStr: string): Date {
 
 /** "Dienstag, 1. September 2026" */
 export function formatDateLong(date: Date): string {
-  return date.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return FMT_LONG.format(date);
 }
 
 /** "1. September 2026" */
 export function formatDateNoWeekday(date: Date): string {
-  return date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  return FMT_NO_WEEKDAY.format(date);
+}
+
+/** "Dienstag, 1. September" (for calendar cell aria-labels) */
+export function formatDayMonthLong(date: Date): string {
+  return FMT_DAY_MONTH_LONG.format(date);
 }
 
 export function getGermanWeekday(date: Date): string {
-  return date.toLocaleDateString('de-DE', { weekday: 'long' });
+  return FMT_WEEKDAY.format(date);
 }
 
 export function getGermanMonth(monthIndex: number): string {
-  return new Date(2000, monthIndex, 1).toLocaleDateString('de-DE', { month: 'long' });
+  return FMT_MONTH.format(new Date(2000, monthIndex, 1));
 }
 
 export function addDays(date: Date, days: number): Date {

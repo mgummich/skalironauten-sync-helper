@@ -1,8 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Plus, Image as ImageIcon } from 'lucide-react';
 import { Sheet, useSheetClose } from '../ui/Sheet';
 import { addMoodImage } from './moodLibrary';
+import { safeHttpUrl } from '../data/urlUtils';
 import { cx, BTN_DISABLED, BTN_ICON, BTN_PRIMARY, FOCUS, INPUT } from '../ui/cls';
+
+const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
 
 interface Props {
   onAdded: () => void;
@@ -26,14 +30,34 @@ const Body = ({ onAdded }: Props) => {
   const close = useSheetClose();
   const fileInput = useRef<HTMLInputElement>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
+  const pickedUrlRef = useRef<string | null>(null);
   const [title, setTitle] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    pickedUrlRef.current = picked?.url ?? null;
+  }, [picked]);
+
+  useEffect(
+    () => () => {
+      if (pickedUrlRef.current) URL.revokeObjectURL(pickedUrlRef.current);
+    },
+    []
+  );
+
   const pick = (file: File | undefined) => {
     if (!file) return;
     setError(null);
+    if (!ALLOWED_TYPES.has(file.type)) {
+      setError('Bitte ein Rasterbild als PNG, JPG, WebP oder GIF wählen (kein SVG).');
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError('Die Datei ist größer als 15 MB. Bitte ein kleineres Bild wählen.');
+      return;
+    }
     const url = URL.createObjectURL(file);
     const probe = new Image();
     probe.onerror = () => {
@@ -70,7 +94,7 @@ const Body = ({ onAdded }: Props) => {
   };
 
   // Rendered as an <a href> later: only http(s), never javascript: or data:.
-  const sourceOk = !sourceUrl.trim() || /^https?:\/\/\S+$/i.test(sourceUrl.trim());
+  const sourceOk = !sourceUrl.trim() || Boolean(safeHttpUrl(sourceUrl));
   const ready = Boolean(picked && title.trim()) && sourceOk && !busy;
 
   return (
@@ -85,9 +109,12 @@ const Body = ({ onAdded }: Props) => {
       <input
         ref={fileInput}
         type="file"
-        accept="image/*"
+        accept="image/png,image/jpeg,image/webp,image/gif"
         className="sr-only"
-        onChange={(e) => pick(e.target.files?.[0])}
+        onChange={(e) => {
+          pick(e.target.files?.[0]);
+          e.target.value = '';
+        }}
       />
 
       {picked ? (

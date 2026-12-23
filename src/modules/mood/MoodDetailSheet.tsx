@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { X, ZoomIn, ExternalLink, TriangleAlert } from 'lucide-react';
+import { X, ZoomIn, ExternalLink, TriangleAlert, Trash2 } from 'lucide-react';
 import { Sheet, useSheetClose } from '../ui/Sheet';
 import { Lightbox } from '../ui/Lightbox';
 import { getMoodImageUrl, MoodImage, MoodUsage } from './moodLibrary';
 import { formatDateLong, parseISODate } from '../data/dateUtils';
-import { cx, BTN_ICON, BTN_PRIMARY, BTN_SECONDARY, FOCUS } from '../ui/cls';
+import { safeHttpUrl } from '../data/urlUtils';
+import { cx, BTN_ICON, BTN_PRIMARY, BTN_SECONDARY, BTN_TERTIARY, FOCUS } from '../ui/cls';
 
 interface Props {
   image: MoodImage;
   usage: MoodUsage[];
   onChoose: () => void;
+  onDelete?: () => Promise<void> | void;
   onClose: () => void;
 }
 
@@ -19,10 +21,18 @@ export const MoodDetailSheet = (props: Props) => (
   </Sheet>
 );
 
-const Body = ({ image, usage, onChoose }: Props) => {
+const Body = ({ image, usage, onChoose, onDelete }: Props) => {
   const close = useSheetClose();
   const [lightbox, setLightbox] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const url = getMoodImageUrl(image.id);
+  const safeSourceUrl = safeHttpUrl(image.sourceUrl);
+
+  const handleDelete = async () => {
+    if (!onDelete) return;
+    await onDelete();
+    close();
+  };
 
   return (
     <div className="space-y-4">
@@ -30,9 +40,9 @@ const Body = ({ image, usage, onChoose }: Props) => {
         <div>
           <h2 className="text-xl font-semibold lg:text-[22px]">{image.title}</h2>
           {image.category && <p className="text-sm text-slate-600">{image.category}</p>}
-          {image.sourceUrl && (
+          {safeSourceUrl && (
             <a
-              href={image.sourceUrl}
+              href={safeSourceUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={cx('inline-flex min-h-6 items-center gap-1.5 rounded text-sm font-semibold text-red-700 hover:underline', FOCUS)}
@@ -47,7 +57,7 @@ const Body = ({ image, usage, onChoose }: Props) => {
       </div>
 
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-        <img src={url} alt={image.title} className="h-full w-full object-contain" />
+        <img src={url} alt={image.title} decoding="async" className="h-full w-full object-contain" />
         <button
           type="button"
           aria-label="Bild vergrößern"
@@ -85,6 +95,17 @@ const Body = ({ image, usage, onChoose }: Props) => {
         <button type="button" onClick={onChoose} className={cx('h-12 w-full', BTN_PRIMARY)}>
           {usage.length > 0 ? 'Trotzdem für heute wählen' : 'Für heute wählen'}
         </button>
+        {!image.builtIn && onDelete && (
+          confirmDelete ? (
+            <button type="button" onClick={() => void handleDelete()} className={cx('h-11 w-full text-base', BTN_SECONDARY)}>
+              <Trash2 className="h-4 w-4" aria-hidden /> Endgültig von diesem Gerät löschen
+            </button>
+          ) : (
+            <button type="button" onClick={() => setConfirmDelete(true)} className={cx('h-11 w-full text-base', BTN_TERTIARY)}>
+              <Trash2 className="h-4 w-4" aria-hidden /> Eigenes Bild löschen
+            </button>
+          )
+        )}
         <button type="button" onClick={close} className={cx('h-11 w-full text-base', BTN_SECONDARY)}>
           Schließen
         </button>

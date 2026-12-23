@@ -23,6 +23,7 @@ playwright-report/
 test-results/
 
 # Local agent/tool state
-.claude/.headroom_wrap_settings.lock
+.claude/*
+!.claude/launch.json
 .playwright-mcp/
 .serena/

@@ -44,7 +44,7 @@ The morning routine, top to bottom:
 One month per screen on mobile, all twelve on desktop, switchable between the current
 and the next year. Each cell shows how many Aktionstage fall on that day, plus an amber dot for
 the first workday of the week. Search, category chips and a type-ahead region
-picker (227 regions) filter the counts as well. Tapping a day opens its list, and
+picker (220 regions) filter both the cell counts and the day detail modal. Tapping a day opens its list, and
 `Im Standup anzeigen` jumps back to Heute with that entry active.
 
 ### Moods
@@ -53,8 +53,9 @@ The image library, sorted alphabetically, filtered by *Alle / Ungenutzt / Genutz
 Eigene* with counts. Opening an image shows it large along with every day it was
 picked; if it has been used before, an amber note says so — using it again is still
 allowed. `Für heute wählen` sets it as today's Mood Check image and opens the check.
-`Hochladen` adds your own image (title required, source link optional); it stays on
-this device.
+`Hochladen` adds your own raster image (PNG/JPG/WebP/GIF up to 15 MB; title required,
+source link optional); it stays on this device and can be deleted anytime from its
+detail sheet.
 
 ### Keyboard and accessibility
 
@@ -70,7 +71,7 @@ it. Reduced-motion settings switch every transition off.
 
 ## Development
 
-Requires **Node 24** — the version CI and the Pages deployment build with.
+Requires **Node 26** — the version CI and the Pages deployment build with.
 
 ```bash
 npm install
@@ -86,9 +87,10 @@ npm run preview  # serve the built dist/
 Dev builds show a thin **DEV** bar at the top: jump to any date, or wipe the local
 store — handy for reproducing the first workday of a week or an empty state.
 
-Tests live next to the code they cover (`*.test.ts`). Only the pure logic in
-`src/modules/data/` is covered: German holiday and workday rules in `dateUtils.ts`,
-and the scraped-region cleanup in `normalizeRegion.ts`. There are no component tests.
+Tests live next to the code they cover (`*.test.ts` / `*.test.mjs`), covering the
+data layer (`dateUtils.ts`, `normalizeRegion.ts`, `storage.ts`, `dataLoader.ts`),
+mood library/draw logic (`moodLibrary.ts`, `moodManager.ts`), and scraper parsing
+(`scripts/kuriose.mjs`). There are no component tests.
 
 ### Where things are
 
@@ -107,8 +109,14 @@ src/modules/
 
 ## Data and assets
 
-- `aktionstage.json` — 930 action days, imported directly by
-  `src/modules/data/dataLoader.ts`.
+- `aktionstage.json` — 3,353 action days with pre-normalized regions (220 unique values),
+  imported directly by `src/modules/data/dataLoader.ts` and split into a dedicated
+  `data` chunk at build time.
+- `scripts/` — three-stage monthly action-day refresh pipeline (triggered on the 1st
+  of each month via `.github/workflows/update-action-days.yml` or locally via
+  `npm run data:export`, `npm run data:compare`, `npm run data:update`), producing
+  the three `aktionstage_*_pruefung.md` / `*_abgleich.md` review files before updating
+  `aktionstage.json`.
 - `mood-scales/` — 273 mood scale images named `mood-001.webp` … `mood-273.webp`,
   described by `mood-scales.json`: one entry per image with `id`, `file`, `title`,
   `category` (Tiere, Cartoon & Animation, Film & Serie, Promis & Musik,
@@ -136,8 +144,8 @@ second counter cannot drift. Key layout is in `ARCHITECTURE.md`.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/pages.yml`: it builds with ephemeral
-storage, copies `docs/` into the output, and publishes to GitHub Pages. Enable Pages
+Pushing to `main` runs `.github/workflows/pages.yml`: it builds the static bundle,
+copies `docs/` into the output, and publishes to GitHub Pages. Enable Pages
 with source "GitHub Actions" in the repository settings once, then it is automatic.
 `.github/workflows/ci.yml` runs the tests and the build on every pull request, and
 Dependabot keeps npm packages and pinned GitHub Actions current with one grouped

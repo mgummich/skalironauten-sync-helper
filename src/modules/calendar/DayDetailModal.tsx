@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { X, ChevronRight, ArrowRight } from 'lucide-react';
 import { Sheet, useSheetClose } from '../ui/Sheet';
-import { getActionDaysForDate, shortCategory } from '../data/dataLoader';
+import { Filters, getActionDaysForDate, hasActiveFilters, matchesFilters, shortCategory } from '../data/dataLoader';
 import { isWorkday, isFirstWorkdayOfWeek, isFirstWorkdayOfMonth, formatDateNoWeekday, getGermanWeekday } from '../data/dateUtils';
-import { cx, BTN_ICON, BTN_PRIMARY, PILL, FOCUS } from '../ui/cls';
+import { cx, BTN_ICON, BTN_PRIMARY, BTN_TERTIARY, PILL, FOCUS } from '../ui/cls';
 
 interface Props {
   date: Date;
+  filters: Filters;
   onClose: () => void;
   onShowInStandup: (date: Date, entryIndex: number) => void;
 }
@@ -16,11 +18,19 @@ export const DayDetailModal = (props: Props) => (
   </Sheet>
 );
 
-const Body = ({ date, onShowInStandup }: Props) => {
+const Body = ({ date, filters, onShowInStandup }: Props) => {
   const close = useSheetClose();
-  const entries = getActionDaysForDate(date);
-  const go = (i: number) => {
-    onShowInStandup(date, i);
+  const [showAll, setShowAll] = useState(false);
+  const allEntries = getActionDaysForDate(date).map((entry, originalIndex) => ({ entry, originalIndex }));
+  const filteredActive = hasActiveFilters(filters) && !showAll;
+  const needle = filters.q.trim().toLowerCase();
+  const visible = filteredActive
+    ? allEntries.filter(({ entry }) => matchesFilters(entry, filters, needle))
+    : allEntries;
+  const hiddenCount = allEntries.length - visible.length;
+
+  const go = (originalIndex: number) => {
+    onShowInStandup(date, originalIndex);
     close();
   };
 
@@ -45,26 +55,36 @@ const Body = ({ date, onShowInStandup }: Props) => {
         </button>
       </div>
 
-      <p className="mt-5 text-sm font-medium uppercase tracking-[0.06em] text-slate-600">
-        {entries.length === 0 ? 'Kein Aktionstag' : `${entries.length} Aktionstag${entries.length > 1 ? 'e' : ''}`}
-      </p>
-      {entries.length > 0 && (
+      <div className="mt-5 flex items-center justify-between gap-2">
+        <p className="text-sm font-medium uppercase tracking-[0.06em] text-slate-600">
+          {visible.length === 0
+            ? 'Kein passender Aktionstag'
+            : `${visible.length} Aktionstag${visible.length > 1 ? 'e' : ''}${hiddenCount > 0 ? ` (von ${allEntries.length})` : ''}`}
+        </p>
+        {hiddenCount > 0 && (
+          <button type="button" onClick={() => setShowAll(true)} className={cx('h-8 px-3 text-sm', BTN_TERTIARY)}>
+            Alle {allEntries.length} zeigen
+          </button>
+        )}
+      </div>
+
+      {visible.length > 0 && (
         <ul className="mt-2">
-          {entries.map((e, i) => (
-            <li key={e.name}>
+          {visible.map(({ entry, originalIndex }, idx) => (
+            <li key={`${entry.name}-${originalIndex}`}>
               <button
                 type="button"
-                onClick={() => go(i)}
+                onClick={() => go(originalIndex)}
                 className={cx(
                   'flex min-h-14 w-full items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 text-left transition-colors motion-reduce:transition-none',
-                  i === 0 ? 'bg-slate-100' : 'hover:bg-slate-100',
+                  idx === 0 ? 'bg-slate-100' : 'hover:bg-slate-100',
                   FOCUS
                 )}
               >
                 <span className="min-w-0">
-                  <span className="block text-base font-semibold">{e.name}</span>
+                  <span className="block text-base font-semibold">{entry.name}</span>
                   <span className="block text-sm text-slate-600">
-                    {shortCategory(e.category)} · {e.region}
+                    {shortCategory(entry.category)} · {entry.region}
                   </span>
                 </span>
                 <ChevronRight className="h-5 w-5 shrink-0 text-slate-600" aria-hidden />
@@ -74,7 +94,7 @@ const Body = ({ date, onShowInStandup }: Props) => {
         </ul>
       )}
 
-      <button type="button" onClick={() => go(0)} className={cx('mt-5 h-12 w-full text-base', BTN_PRIMARY)}>
+      <button type="button" onClick={() => go(visible[0]?.originalIndex ?? 0)} className={cx('mt-5 h-12 w-full text-base', BTN_PRIMARY)}>
         Im Standup anzeigen <ArrowRight className="h-5 w-5" aria-hidden />
       </button>
     </div>

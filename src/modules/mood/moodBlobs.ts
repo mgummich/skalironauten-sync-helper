@@ -1,15 +1,32 @@
 // Uploaded mood images are too big for localStorage, so the blobs live in IndexedDB
-// and only their metadata goes through the normal store.
+// and only their metadata goes through storage.ts.
 const DB_NAME = 'sync-helper';
 const STORE = 'moodBlobs';
 
+let dbPromise: Promise<IDBDatabase> | null = null;
+
 function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onclose = () => {
+        dbPromise = null;
+      };
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      resolve(db);
+    };
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error);
+    };
   });
+  return dbPromise;
 }
 
 function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
@@ -25,5 +42,24 @@ function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<
 
 export const putBlob = (key: string, blob: Blob): Promise<unknown> => run('readwrite', (s) => s.put(blob, key));
 export const deleteBlob = (key: string): Promise<unknown> => run('readwrite', (s) => s.delete(key));
-export const allBlobKeys = (): Promise<IDBValidKey[]> => run('readonly', (s) => s.getAllKeys());
-export const allBlobs = (): Promise<Blob[]> => run('readonly', (s) => s.getAll());
+
+/** Reads all [id, Blob] pairs in a single readonly cursor transaction. */
+export function allBlobEntries(): Promise<[string, Blob][]> {
+  return open().then(
+    (db) =>
+      new Promise<[string, Blob][]>((resolve, reject) => {
+        const entries: [string, Blob][] = [];
+        const req = db.transaction(STORE, 'readonly').objectStore(STORE).openCursor();
+        req.onsuccess = () => {
+          const cursor = req.result;
+          if (cursor) {
+            entries.push([String(cursor.key), cursor.value as Blob]);
+            cursor.continue();
+          } else {
+            resolve(entries);
+          }
+        };
+        req.onerror = () => reject(req.error);
+      })
+  );
+}
