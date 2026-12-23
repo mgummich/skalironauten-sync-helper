@@ -87,7 +87,8 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
     a.href = URL.createObjectURL(blob);
     a.download = `mood-${imageId}.${EXT[blob.type] ?? 'png'}`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    // Revoking in the same tick can cancel the download in Safari and Firefox.
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
   const copyImage = async () => {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { getActionDaysForDate } from '../data/dataLoader';
 import {
   isWorkday,
@@ -12,7 +12,7 @@ import {
   getGermanWeekday
 } from '../data/dateUtils';
 import { getMood } from '../data/storage';
-import { getPendingDraw, drawMoodImage } from '../mood/moodManager';
+import { getPendingDraw, peekPendingDraw } from '../mood/moodManager';
 import { getMoodImageUrl } from '../mood/moodLibrary';
 import { AktionstagCard } from './AktionstagCard';
 import { MoodCheckModal } from './MoodCheckModal';
@@ -22,11 +22,12 @@ import { cx, BADGE_AMBER, BTN_PRIMARY, BTN_TERTIARY, CARD, CARD_RAISED, PILL, FO
 interface Props {
   target: DailyTarget;
   onDateChange: (date: Date) => void;
-  /** Changes when the Moods gallery handed over an image; reopens the Mood Check. */
-  openMoodRequest: number;
+  /** True when the Moods gallery handed over an image: open the Mood Check once, then report back. */
+  openMoodRequest: boolean;
+  onMoodRequestHandled: () => void;
 }
 
-export const DailyView = ({ target, onDateChange, openMoodRequest }: Props) => {
+export const DailyView = ({ target, onDateChange, openMoodRequest, onMoodRequestHandled }: Props) => {
   const { date } = target;
   const iso = formatDateToISO(date);
   const entries = getActionDaysForDate(date);
@@ -45,11 +46,15 @@ export const DailyView = ({ target, onDateChange, openMoodRequest }: Props) => {
   }, [iso, target]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (openMoodRequest > 0) setMoodOpen(getPendingDraw(iso));
+    if (!openMoodRequest) return;
+    setMoodOpen(getPendingDraw(iso));
+    onMoodRequestHandled();
   }, [openMoodRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const openMood = () => setMoodOpen(mood ? drawMoodImage() : getPendingDraw(iso));
-  const thumbId = mood?.imageId ?? getPendingDraw(iso);
+  // "Ändern" re-opens the saved check with its own image; "Zufällig wählen" in the dialog still rerolls.
+  const openMood = () => setMoodOpen(mood ? mood.imageId : getPendingDraw(iso));
+  // Peek only: drawing here would spend a random pick on every day the user just browses past.
+  const thumbId = mood?.imageId ?? peekPendingDraw(iso);
 
   return (
     <div className="space-y-4 lg:space-y-6">
@@ -141,6 +146,13 @@ export const DailyView = ({ target, onDateChange, openMoodRequest }: Props) => {
   );
 };
 
-const Thumb = ({ id, size }: { id: string; size: string }) => (
-  <img src={getMoodImageUrl(id)} alt="" className={cx(size, 'shrink-0 rounded border border-slate-300 bg-slate-100 object-cover')} />
-);
+const Thumb = ({ id, size }: { id: string | null; size: string }) => {
+  const box = cx(size, 'shrink-0 rounded border border-slate-300 bg-slate-100');
+  return id ? (
+    <img src={getMoodImageUrl(id)} alt="" className={cx(box, 'object-cover')} />
+  ) : (
+    <div className={cx(box, 'flex items-center justify-center text-slate-400')} aria-hidden>
+      <ImageIcon className="h-7 w-7" />
+    </div>
+  );
+};

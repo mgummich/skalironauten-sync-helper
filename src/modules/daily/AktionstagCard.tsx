@@ -89,7 +89,7 @@ export const AktionstagCard = ({ date, entries, index, onIndexChange, onNavigate
           <div className="mt-4 flex items-center justify-between gap-4 border-t border-slate-200 pt-2">
             <div className="flex items-center gap-4">
               <a href={entry.quelle} target="_blank" rel="noopener noreferrer" className={cx(LINK, 'min-h-11')}>
-                Wikipedia <ExternalLink className="h-4 w-4" aria-hidden />
+                Quelle <ExternalLink className="h-4 w-4" aria-hidden />
               </a>
               {entries.length > 1 && <div className="hidden lg:block">{stepper(cx('h-10 w-10', BTN_TERTIARY))}</div>}
             </div>

@@ -4,22 +4,13 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 4 1 * *'
-  push:
-    branches:
-      - aktionstage-welcher-tag-ist-heute
-    paths:
-      - 'scripts/import-welcher-tag-ist-heute.mjs'
-      - 'scripts/export-welcher-tag-md.mjs'
-      - 'scripts/compare-kuriose-feiertage.mjs'
-      - 'scripts/update-aktionstage-from-review.mjs'
-      - '.github/workflows/update-action-days.yml'
 
 permissions:
   contents: write
+  actions: write # to start the Pages deploy below
 
 jobs:
   import:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,3 +48,5 @@ jobs:
           git add aktionstage.json aktionstage_welcher_tag_pruefung.md aktionstage_kuriose_feiertage_abgleich.md aktionstage_gesamt_pruefung.md
           git commit -m 'data: refresh action days from reviewed sources [skip ci]'
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # Pushes made with GITHUB_TOKEN start no workflows, so deploy explicitly.
+          gh workflow run pages.yml --ref main

@@ -28,7 +28,7 @@ The morning routine, top to bottom:
 1. **Date row** — arrows step one day; the badges say whether it is a workday and
    whether it is the first workday of the week or month. `Zu heute` appears only
    when you have navigated away from today.
-2. **Aktionstag card** — name, category, region, description and a Wikipedia link.
+2. **Aktionstag card** — name, category, region, description and a link to the source.
    Days with several entries get a stepper (`1 / 3`); on desktop all of them are
    listed on the right.
 3. **Mood card** — `Mood Check starten` opens a random meme grid. Tap a field 1–9,
@@ -41,8 +41,8 @@ The morning routine, top to bottom:
 
 ### Kalender
 
-One month per screen on mobile, all twelve on desktop, switchable between 2026 and
-2027. Each cell shows how many Aktionstage fall on that day, plus an amber dot for
+One month per screen on mobile, all twelve on desktop, switchable between the current
+and the next year. Each cell shows how many Aktionstage fall on that day, plus an amber dot for
 the first workday of the week. Search, category chips and a type-ahead region
 picker (227 regions) filter the counts as well. Tapping a day opens its list, and
 `Im Standup anzeigen` jumps back to Heute with that entry active.
@@ -62,9 +62,9 @@ this device.
 1–9 selector, `Esc` closes any dialog and focus returns to the button that opened
 it. Reduced-motion settings switch every transition off.
 
-> **Where does my data live?** Only in this browser, on this device. The public
-> GitHub Pages build keeps it in `sessionStorage`, so it is gone when the tab
-> closes; a local build keeps `localStorage`, so it survives a restart.
+> **Where does my data live?** Only in this browser, on this device, in
+> `localStorage` and IndexedDB. It survives a restart and is gone when you clear
+> the site data.
 
 ---
 
@@ -129,12 +129,10 @@ src/modules/
 
 ## Storage
 
-`src/modules/data/storage.ts` is the single backing store for everything persisted.
-Local dev uses `localStorage`; the public GitHub Pages build sets
-`VITE_EPHEMERAL_STORAGE=true` and uses `sessionStorage` instead. Image usage
+`src/modules/data/storage.ts` is the single backing store for everything persisted:
+`localStorage`, everywhere. Uploaded image files live in IndexedDB. Image usage
 counts are never stored — they are derived from the saved `mood:*` entries, so a
-second counter cannot drift. Leftover `notes:*` keys from the removed
-Standup-Notizen are deleted once at startup. Key layout is in `ARCHITECTURE.md`.
+second counter cannot drift. Key layout is in `ARCHITECTURE.md`.
 
 ## Deployment
 

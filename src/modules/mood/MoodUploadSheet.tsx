@@ -29,11 +29,17 @@ const Body = ({ onAdded }: Props) => {
   const [title, setTitle] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const pick = (file: File | undefined) => {
     if (!file) return;
+    setError(null);
     const url = URL.createObjectURL(file);
     const probe = new Image();
+    probe.onerror = () => {
+      URL.revokeObjectURL(url);
+      setError('Dieses Bild kann der Browser nicht öffnen. Bitte PNG, JPG, WebP oder GIF wählen.');
+    };
     probe.onload = () => {
       setPicked((prev) => {
         if (prev) URL.revokeObjectURL(prev.url);
@@ -46,6 +52,7 @@ const Body = ({ onAdded }: Props) => {
   const submit = async () => {
     if (!picked || !title.trim() || busy) return;
     setBusy(true);
+    setError(null);
     try {
       await addMoodImage(picked.file, {
         title: title.trim(),
@@ -57,6 +64,7 @@ const Body = ({ onAdded }: Props) => {
       close();
     } catch (e) {
       console.error('mood image upload failed', e);
+      setError('Speichern fehlgeschlagen – vermutlich ist der Speicher des Browsers voll.');
       setBusy(false);
     }
   };
@@ -133,6 +141,12 @@ const Body = ({ onAdded }: Props) => {
       <p className="text-sm leading-snug text-slate-600">
         Wird nur auf diesem Gerät gespeichert. Empfohlen: 3×3-Raster, 1000–2400 px breit.
       </p>
+
+      {error && (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      )}
 
       <button type="button" disabled={!ready} onClick={submit} className={cx('h-12 w-full', ready ? BTN_PRIMARY : BTN_DISABLED)}>
         <Plus className="h-5 w-5" aria-hidden /> Hinzufügen

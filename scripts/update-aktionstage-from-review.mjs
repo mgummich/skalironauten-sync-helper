@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { SITE_PAGE } from './kuriose.mjs';
 
 const JSON_FILE = new URL('../aktionstage.json', import.meta.url);
 const REVIEW_FILE = new URL('../aktionstage_gesamt_pruefung.md', import.meta.url);
@@ -58,6 +59,12 @@ function parseReview(md) {
       };
       continue;
     }
+    // Any other entry or section starts something undated: don't attach its links to `current`.
+    if (/^(- \*\*|#)/.test(line)) {
+      if (current) out.push(current);
+      current = null;
+      continue;
+    }
     if (!current) continue;
     const welcher = line.match(/^\s+- welcher-tag-ist-heute:\s+(https:\/\/\S+)/);
     if (welcher) current.welcher = welcher[1];
@@ -89,11 +96,20 @@ if (review.length < 2500) {
   throw new Error(`Unified review parse unexpectedly small: ${review.length}`);
 }
 
-const merged = [...existing];
+const isSitePage = (url) => {
+  if (!url) return false;
+  const u = new URL(url);
+  return u.hostname.endsWith('kuriose-feiertage.de') && SITE_PAGE.test(u.pathname);
+};
+
+// Also drops site pages (Datenschutz, Newsletter, ...) that older scrapes let in as days.
+const merged = existing.filter((x) => !isSitePage(x.quelle));
+const removed = existing.length - merged.length;
 let added = 0;
 let preserved = 0;
 
 for (const candidate of review) {
+  if (isSitePage(candidate.kuriose)) continue;
   const matches = merged.filter((x) => x.month === candidate.month && x.day === candidate.day);
   if (matches.some((x) => sameEnough(x.name, candidate.name))) {
     preserved++;
@@ -114,4 +130,5 @@ console.log(`Existing entries: ${existing.length}`);
 console.log(`Review entries: ${review.length}`);
 console.log(`Matched existing: ${preserved}`);
 console.log(`Added new: ${added}`);
+console.log(`Removed site pages: ${removed}`);
 console.log(`Final entries: ${merged.length}`);
