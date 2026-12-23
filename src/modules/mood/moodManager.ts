@@ -16,20 +16,24 @@ export function drawMoodImage(): string {
   return id;
 }
 
+/** The date's gallery pick or earlier draw, without drawing a new one. */
+export function peekPendingDraw(iso: string): string | null {
+  for (const key of [`moodPick:${iso}`, `moodDraw:${iso}`]) {
+    const id = store.getItem(key);
+    if (id && isKnownMoodImage(id)) return id;
+  }
+  return null;
+}
+
 /**
  * Image for a date that has no saved mood yet: the one picked in the gallery if there is
  * one, otherwise a random draw that is kept so card thumbnail and dialog show the same picture.
  */
 export function getPendingDraw(iso: string): string {
-  const picked = store.getItem(`moodPick:${iso}`);
-  if (picked && isKnownMoodImage(picked)) return picked;
-
-  const key = `moodDraw:${iso}`;
-  let id = store.getItem(key);
-  if (!id || !isKnownMoodImage(id)) {
-    id = drawMoodImage();
-    store.setItem(key, id);
-  }
+  const pending = peekPendingDraw(iso);
+  if (pending) return pending;
+  const id = drawMoodImage();
+  store.setItem(`moodDraw:${iso}`, id);
   return id;
 }
 

@@ -12,7 +12,9 @@ interface Props {
   onShowInStandup: (date: Date, entryIndex: number) => void;
 }
 
-const YEARS = [2026, 2027];
+// The data has no year, so any year works: show this one and the next.
+const THIS_YEAR = new Date().getFullYear();
+const YEARS = [THIS_YEAR, THIS_YEAR + 1];
 const MONTHS = YEARS.flatMap((y) => Array.from({ length: 12 }, (_, m) => `${y}-${String(m + 1).padStart(2, '0')}`));
 
 const thisMonth = () => {

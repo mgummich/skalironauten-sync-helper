@@ -4,27 +4,24 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 4 1 * *'
-  push:
-    branches:
-      - aktionstage-welcher-tag-ist-heute
-    paths:
-      - 'scripts/import-welcher-tag-ist-heute.mjs'
-      - 'scripts/export-welcher-tag-md.mjs'
-      - 'scripts/compare-kuriose-feiertage.mjs'
-      - 'scripts/update-aktionstage-from-review.mjs'
-      - '.github/workflows/update-action-days.yml'
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  GENERATED: |
+    aktionstage.json
+    aktionstage_welcher_tag_pruefung.md
+    aktionstage_kuriose_feiertage_abgleich.md
+    aktionstage_gesamt_pruefung.md
 
 jobs:
+  # Runs npm code and the scrapers, so it gets a read-only token.
   import:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Keep the write token out of .git/config while npm code runs; only the push step gets it.
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -44,16 +41,39 @@ jobs:
         run: |
           npm test
           npm run build
-      - name: Commit generated files
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated
+          path: ${{ env.GENERATED }}
+          retention-days: 1
+
+  # Runs no npm code: only git and gh, with the write rights.
+  publish:
+    needs: import
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write # to start the Pages deploy below
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated
+      - name: Commit, push and deploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- aktionstage.json aktionstage_welcher_tag_pruefung.md aktionstage_kuriose_feiertage_abgleich.md aktionstage_gesamt_pruefung.md)" ]; then
+          files=$(echo "$GENERATED" | xargs)
+          if [ -z "$(git status --porcelain -- $files)" ]; then
             echo 'No generated changes.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add aktionstage.json aktionstage_welcher_tag_pruefung.md aktionstage_kuriose_feiertage_abgleich.md aktionstage_gesamt_pruefung.md
+          git add $files
           git commit -m 'data: refresh action days from reviewed sources [skip ci]'
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # Pushes made with GITHUB_TOKEN start no workflows, so deploy explicitly.
+          gh workflow run pages.yml --ref main

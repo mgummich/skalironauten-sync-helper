@@ -70,7 +70,7 @@ suggestion; `Herunterladen` and `Bild kopieren` hand the image to the Teams chat
 ### `calendar/` — dates at a glance
 
 Mobile: one month per screen with a month/year jump. Desktop: twelve months for
-2026 or 2027. Search, category chips and a searchable region picker; the per-cell
+the current or next year. Search, category chips and a searchable region picker; the per-cell
 counts respect the active filters. The day detail sheet hands a date plus an entry
 index back to the daily view.
 
@@ -89,10 +89,7 @@ inputs, cards, focus ring) as string constants so Tailwind picks them up.
 ## 2. State persistence
 
 `storage.ts` exports the single `store` every reader and writer uses:
-`localStorage` for local dev, `sessionStorage` when built
-with `VITE_EPHEMERAL_STORAGE=true` (the public GitHub Pages deployment), where
-state dies with the tab. On startup it deletes any leftover `notes:*` keys —
-the Standup-Notizen were removed from the product.
+`localStorage`, in every build including the public GitHub Pages deployment.
 
 | Key | Type | Description | Default |
 |-----|------|-------------|---------|

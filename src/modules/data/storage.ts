@@ -8,16 +8,7 @@
 import type { Filters } from './dataLoader';
 
 // Every persisted value in the app goes through this one backing store.
-// Builds with VITE_EPHEMERAL_STORAGE=true keep data only as long as the
-// browser tab; everywhere else localStorage persists across restarts.
-export const store: Storage =
-  import.meta.env.VITE_EPHEMERAL_STORAGE === 'true' ? sessionStorage : localStorage;
-
-// Standup-Notizen were removed from the product; drop any leftover entries.
-for (let i = store.length - 1; i >= 0; i--) {
-  const key = store.key(i);
-  if (key?.startsWith('notes:')) store.removeItem(key);
-}
+export const store: Storage = localStorage;
 
 function read<T>(key: string, fallback: T): T {
   try {

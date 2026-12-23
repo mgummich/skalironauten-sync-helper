@@ -20,8 +20,8 @@ export const AppShell = () => {
     entryIndex: 0
   });
   const [activeTab, setActiveTabState] = useState<Tab>(() => getUi().lastRoute);
-  // Incremented when the gallery hands an image over, so the Mood Check reopens with it.
-  const [moodRequest, setMoodRequest] = useState(0);
+  // Set when the gallery hands an image over; DailyView opens the Mood Check once and clears it.
+  const [moodRequest, setMoodRequest] = useState(false);
 
   const setActiveTab = (tab: Tab) => {
     setActiveTabState(tab);
@@ -32,7 +32,7 @@ export const AppShell = () => {
 
   const chooseMoodImage = (imageId: string) => {
     setMoodPick(formatDateToISO(target.date), imageId);
-    setMoodRequest((n) => n + 1);
+    setMoodRequest(true);
     setActiveTab('daily');
   };
 
@@ -45,7 +45,9 @@ export const AppShell = () => {
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
 
       <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-4 pb-24 lg:px-8 lg:py-8 lg:pb-12">
-        {activeTab === 'daily' && <DailyView target={target} onDateChange={setDate} openMoodRequest={moodRequest} />}
+        {activeTab === 'daily' && (
+          <DailyView target={target} onDateChange={setDate} openMoodRequest={moodRequest} onMoodRequestHandled={() => setMoodRequest(false)} />
+        )}
         {activeTab === 'calendar' && (
           <CalendarView
             onShowInStandup={(date, entryIndex) => {

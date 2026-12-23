@@ -1,9 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { BASE, parseKuriose } from './kuriose.mjs';
 
 const SOURCE = new URL('../aktionstage_welcher_tag_pruefung.md', import.meta.url);
 const OUT = new URL('../aktionstage_kuriose_feiertage_abgleich.md', import.meta.url);
 const MERGED_OUT = new URL('../aktionstage_gesamt_pruefung.md', import.meta.url);
-const BASE = 'https://www.kuriose-feiertage.de';
 const MONTHS = ['januar','februar','maerz','april','mai','juni','juli','august','september','oktober','november','dezember'];
 const MONTH_LABELS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 
@@ -23,13 +23,6 @@ async function get(url, tries = 3) {
   }
 }
 
-const ENTITIES = { amp: '&', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
-
-// Single pass, so a decoded '&' is never decoded again (&amp;quot; -> &quot;).
-function ent(s) {
-  return s.replace(/&(#\d+|[A-Za-z]+);/g, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENTITIES[e] ?? m));
-}
-function text(s) { return ent(s.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim(); }
 function norm(s) {
   return s.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/ß/g,'ss').replace(/&/g,' und ').replace(/[^a-z0-9]+/g,' ').trim()
@@ -63,27 +56,6 @@ function parseUnresolved(md) {
   const re=/- \*\*Datum offen – (.+?)\*\*\s{2}\n\s+(https:\/\/welcher-tag-ist-heute\.org\/[^\s]+)/g;
   for(const m of md.matchAll(re)) rows.push({name:m[1].trim(),url:m[2]});
   return rows;
-}
-
-function parseKuriose(html, month) {
-  const cleaned=html.replace(/<script[\s\S]*?<\/script[^>]*>/gi,' ').replace(/<style[\s\S]*?<\/style[^>]*>/gi,' ');
-  const tokenRe=/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>|<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-  let day=null; const out=[]; const seen=new Set();
-  for(const m of cleaned.matchAll(tokenRe)) {
-    if(m[1]!==undefined) {
-      const h=text(m[1]); const dm=h.match(/^(\d{1,2})\.\s*(?:[A-Za-zÄÖÜäöüß]+)?/);
-      if(dm && +dm[1]>=1 && +dm[1]<=31) day=+dm[1];
-      continue;
-    }
-    if(!day) continue;
-    let u; try { u=new URL(ent(m[2]),BASE); } catch { continue; }
-    if(u.hostname!=='www.kuriose-feiertage.de' && u.hostname!=='kuriose-feiertage.de') continue;
-    if(u.pathname.startsWith('/kalender/') || u.pathname==='/' || u.pathname.length<3) continue;
-    const name=text(m[3]); if(!name || name.length<3 || name.length>220) continue;
-    const key=`${month}-${day}-${u.pathname}`; if(seen.has(key)) continue; seen.add(key);
-    out.push({day,month,name,url:u.href});
-  }
-  return out;
 }
 
 const sourceMd=await readFile(SOURCE,'utf8');

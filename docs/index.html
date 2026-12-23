@@ -249,12 +249,12 @@
       Er hat genau eine Aufgabe und erledigt sie um 09:00 Uhr in unter einer Minute:
     </p>
     <ol class="steps">
-      <li><b>Aktionstag</b> — der kuriose Gedenktag des Tages aus einer Liste mit 930 Einträgen, mit Kategorie, Region, Beschreibung und Wikipedia-Link.</li>
+      <li><b>Aktionstag</b> — der kuriose Gedenktag des Tages aus einer Liste mit rund 3.350 Einträgen, mit Kategorie, Region, Beschreibung und Quellen-Link.</li>
       <li><b>Mood Check</b> — ein zufälliges Meme-Raster (3×3), eine Zahl von 1 bis 9. Öffnet sich nie von allein.</li>
       <li><b>Teilen</b> — <i>Bild kopieren</i> oder <i>Herunterladen</i> bringt das Mood-Bild in den Team-Chat.</li>
     </ol>
     <p>
-      Dazu kommen zwei weitere Tabs: der <b>Kalender</b> über 2026/2027 — welcher Tag ist Arbeitstag,
+      Dazu kommen zwei weitere Tabs: der <b>Kalender</b> über das laufende und das nächste Jahr — welcher Tag ist Arbeitstag,
       welcher der erste Arbeitstag der Woche, wie viele Aktionstage liegen darauf — und die
       <b>Moods</b>-Galerie mit allen Stimmungsbildern, inklusive eigener Uploads.
     </p>
@@ -282,7 +282,7 @@
         <i>Zu heute</i> kommt zurück zum aktuellen Tag. Die Badges darunter sagen, ob der Tag ein
         Arbeitstag ist und ob er der erste Arbeitstag der Woche oder des Monats ist.</li>
       <li><b>Aktionstag lesen</b> — die große Karte zeigt den Gedenktag des Tages mit Kategorie,
-        Region, Beschreibung und Wikipedia-Link. Hat ein Tag mehrere, blättert der Stepper
+        Region, Beschreibung und Quellen-Link. Hat ein Tag mehrere, blättert der Stepper
         (<code>1 / 3</code>) durch sie; auf dem Desktop stehen alle rechts als Liste.</li>
       <li><b>Mood Check machen</b> — <i>Mood Check starten</i> öffnet ein zufälliges 3×3-Meme-Raster.
         Feld 1–9 antippen, dann <i>Stimmung N speichern</i>. Das Antippen allein speichert nichts,
@@ -297,7 +297,7 @@
     <h3>Tab „Kalender“</h3>
     <ul>
       <li>Mobil ein Monat pro Bildschirm, auf dem Desktop alle zwölf Monate eines Jahres nebeneinander;
-        oben rechts lässt sich zwischen 2026 und 2027 umschalten.</li>
+        oben rechts lässt sich zwischen laufendem und nächstem Jahr umschalten.</li>
       <li>Jede Zelle zeigt die Zahl der Aktionstage an diesem Tag und einen <b>bernsteinfarbenen Punkt</b>,
         wenn es der erste Arbeitstag der Woche ist. Wochenenden und bundesweite Feiertage sind grau,
         heute hat einen dunklen Rahmen.</li>
@@ -381,7 +381,7 @@ npm run preview</code></pre>
           <li><code>dataLoader.ts</code> — importiert <code>aktionstage.json</code> und baut den Index nach Monat/Tag, ohne die Quelldaten zu verändern.</li>
           <li><code>dateUtils.ts</code> — Arbeitstag = Mo–Fr minus bundesweite Feiertage (Ostern wird berechnet), erster Arbeitstag der Woche / des Monats.</li>
           <li><code>normalizeRegion.ts</code> — normalisiert die gescrapten Regionsnamen (227 Werte).</li>
-          <li><code>storage.ts</code> — einziger Ort, an dem Storage-Keys entstehen; räumt beim Start die Keys der entfernten Standup-Notizen ab.</li>
+          <li><code>storage.ts</code> — einziger Ort, an dem Storage-Keys entstehen.</li>
         </ul>
       </div>
 
@@ -435,7 +435,7 @@ npm run preview</code></pre>
         <h3>Assets</h3>
         <p>Bleiben im Projekt-Root.</p>
         <ul>
-          <li><code>aktionstage.json</code> — 930 Einträge: Name, Datumsregel, Kategorie (4), Region (227), Beschreibung, Wikipedia-URL.</li>
+          <li><code>aktionstage.json</code> — rund 3.350 Einträge: Name, Datumsregel, Kategorie (4), Region (227), Beschreibung, Quell-URL (Wikipedia, welcher-tag-ist-heute.org oder kuriose-feiertage.de).</li>
           <li><code>mood-scales/</code> — 273 Meme-Raster als WebP (<code>mood-001.webp</code> … <code>mood-273.webp</code>), bis 1200px breit. <code>mood-scales.json</code> beschreibt jedes Bild: <code>id</code>, <code>file</code>, <code>title</code>, <code>category</code>, Abmessungen und den früheren Dateinamen für die Migration. Die <code>id</code> ist die stabile Identität im Speicher.</li>
         </ul>
       </div>
@@ -479,15 +479,12 @@ npm run preview</code></pre>
     <h2><span class="n">05</span>Daten &amp; Persistenz</h2>
     <p>
       Der gesamte Zustand liegt im Browser. Alle Keys entstehen in <code>storage.ts</code>,
-      und dieselbe Datei wählt auch den Speicher: <code>localStorage</code> lokal,
-      <code>sessionStorage</code> in öffentlichen Builds mit <code>VITE_EPHEMERAL_STORAGE=true</code>
-      — dort ist nach dem Schließen des Tabs nichts mehr da.
+      und gespeichert wird immer in <code>localStorage</code> — auch auf GitHub Pages.
+      Hochgeladene Bilddateien liegen in IndexedDB.
     </p>
     <p>
       Wie oft ein Mood-Bild verwendet wurde, wird <b>nie gespeichert</b>, sondern beim Rendern aus den
-      vorhandenen <code>mood:*</code>-Einträgen abgeleitet. So kann kein zweiter Zähler auseinanderlaufen.
-      Keys der früheren Standup-Notizen (<code>notes:*</code>) werden beim Start gelöscht.
-    </p>
+      vorhandenen <code>mood:*</code>-Einträgen abgeleitet. So kann kein zweiter Zähler auseinanderlaufen.    </p>
     <div class="tablewrap">
       <table>
         <thead>
@@ -646,7 +643,7 @@ npm run preview</code></pre>
     </ul>
 
     <div class="note amber">
-      <p><b>Öffentliche Builds speichern nur für die Sitzung.</b> Der Pages-Workflow baut mit <code>VITE_EPHEMERAL_STORAGE=true</code>; dann liegt der gesamte Zustand in <code>sessionStorage</code> statt <code>localStorage</code> und ist mit dem Schließen des Tabs weg. Lokale Builds behalten <code>localStorage</code>.</p>
+      <p><b>Daten bleiben im Browser, auch über Neustarts.</b> Jeder Build speichert in <code>localStorage</code> (Bilddateien in IndexedDB); weg sind die Daten erst, wenn man die Website-Daten im Browser löscht.</p>
       <p>Unabhängig davon gilt: Auf GitHub Pages ist der ausgelieferte Inhalt öffentlich — auch <code>aktionstage.json</code> und die Bilder in <code>mood-scales/</code>. Stimmungen verlassen den Browser aber nie.</p>
     </div>
   </section>

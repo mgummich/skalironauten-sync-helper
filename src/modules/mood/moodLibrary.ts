@@ -62,7 +62,7 @@ function migrateLegacyIds(): void {
 
 /**
  * Reads the uploaded blobs into object URLs and drops orphans (blobs whose metadata is
- * gone, e.g. after the session-only build cleared it). Call once before rendering.
+ * gone, e.g. after the user cleared localStorage only). Call once before rendering.
  */
 export async function initMoodLibrary(): Promise<void> {
   migrateLegacyIds();
@@ -75,7 +75,9 @@ export async function initMoodLibrary(): Promise<void> {
       else void deleteBlob(id);
     });
   } catch (e) {
+    // Without the blobs we can't tell orphans from images: keep the metadata untouched.
     console.error('mood image store unavailable', e);
+    return;
   }
   const usable = custom.filter((c) => customUrls.has(c.id));
   if (usable.length !== custom.length) writeCustom(usable);
