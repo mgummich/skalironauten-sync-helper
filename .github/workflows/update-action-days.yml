@@ -22,10 +22,13 @@ jobs:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          # Keep the write token out of .git/config while npm code runs; only the push step gets it.
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
       - name: Install dependencies
         run: npm ci
       - name: Export review markdown
@@ -42,6 +45,8 @@ jobs:
           npm test
           npm run build
       - name: Commit generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- aktionstage.json aktionstage_welcher_tag_pruefung.md aktionstage_kuriose_feiertage_abgleich.md aktionstage_gesamt_pruefung.md)" ]; then
             echo 'No generated changes.'
@@ -51,4 +56,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add aktionstage.json aktionstage_welcher_tag_pruefung.md aktionstage_kuriose_feiertage_abgleich.md aktionstage_gesamt_pruefung.md
           git commit -m 'data: refresh action days from reviewed sources [skip ci]'
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
