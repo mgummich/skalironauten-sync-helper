@@ -1,4 +1,4 @@
-import { useState, useRef, KeyboardEvent } from 'react';
+import { useState, useRef, useEffect, useMemo, KeyboardEvent } from 'react';
 import { X, ZoomIn, Image as ImageIcon, Check, Dices, Download, Copy } from 'lucide-react';
 import { Sheet, useSheetClose } from '../ui/Sheet';
 import { Lightbox } from '../ui/Lightbox';
@@ -30,13 +30,17 @@ const EXT: Record<string, string> = {
 async function toPng(blob: Blob): Promise<Blob> {
   if (blob.type === 'image/png') return blob;
   const bitmap = await createImageBitmap(blob);
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG-Konvertierung fehlgeschlagen'))), 'image/png')
-  );
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+    return await new Promise((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG-Konvertierung fehlgeschlagen'))), 'image/png')
+    );
+  } finally {
+    bitmap.close();
+  }
 }
 
 export const MoodCheckModal = (props: Props) => (
@@ -48,28 +52,38 @@ export const MoodCheckModal = (props: Props) => (
 const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSaved }: Props) => {
   const close = useSheetClose();
   const [selected, setSelected] = useState<number | null>(initialValue ?? null);
-  const [saved, setSaved] = useState<number | null>(null);
+  const [saved, setSaved] = useState<{ value: number; imageId: string } | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [lightbox, setLightbox] = useState(false);
   const [done, setDone] = useState<'download' | 'copy' | 'copyFallback' | null>(null);
   const doneTimer = useRef<number | undefined>(undefined);
+  const imgRef = useRef<HTMLImageElement>(null);
   const picked = getMoodPick(iso) === imageId;
   const url = getMoodImageUrl(imageId);
   const image = getMoodImage(imageId);
-  const usage = getMoodUsage().get(imageId) ?? [];
+  const usage = useMemo(() => getMoodUsage().get(imageId) ?? [], [imageId, saved]);
   const lastUse = usage[0] && `${usage[0].iso.slice(8, 10)}.${usage[0].iso.slice(5, 7)}.`;
+
+  useEffect(() => () => window.clearTimeout(doneTimer.current), []);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+  }, [imageId]);
 
   const save = () => {
     if (selected === null) return;
     saveMood(iso, { value: selected, imageId, savedAt: Date.now() });
     clearPendingDraw(iso);
-    setSaved(selected);
+    setSaved({ value: selected, imageId });
     onSaved();
   };
 
   const reroll = () => {
     const id = rerollDraw(iso);
     setLoaded(false);
+    setLoadError(false);
     onImageChange(id);
   };
 
@@ -81,20 +95,25 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
 
   const fetchBlob = async () => (await fetch(url)).blob();
 
-  const download = async () => {
-    const blob = await fetchBlob();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `mood-${imageId}.${EXT[blob.type] ?? 'png'}`;
-    a.click();
-    // Revoking in the same tick can cancel the download in Safari and Firefox.
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const download = async (): Promise<boolean> => {
+    try {
+      const blob = await fetchBlob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mood-${imageId}.${EXT[blob.type] ?? 'png'}`;
+      a.click();
+      // Revoking in the same tick can cancel the download in Safari and Firefox.
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      return true;
+    } catch (e) {
+      console.error('mood image download failed', e);
+      return false;
+    }
   };
 
   const copyImage = async () => {
     if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-      await download();
-      flash('copyFallback');
+      if (await download()) flash('copyFallback');
       return;
     }
     try {
@@ -102,8 +121,7 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': fetchBlob().then(toPng) })]);
       flash('copy');
     } catch {
-      await download();
-      flash('copyFallback');
+      if (await download()) flash('copyFallback');
     }
   };
 
@@ -115,6 +133,12 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
     setSelected(next);
     e.currentTarget.querySelector<HTMLButtonElement>(`[data-value="${next}"]`)?.focus();
   };
+
+  const rerollButton = (extraCls: string) => (
+    <button type="button" onClick={reroll} className={cx('h-10 px-3.5 text-sm', extraCls, BTN_SECONDARY)}>
+      <Dices className="h-[18px] w-[18px]" aria-hidden /> Zufällig wählen
+    </button>
+  );
 
   return (
     <div>
@@ -132,14 +156,17 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
         {!loaded && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-600">
             <ImageIcon className="h-7 w-7" aria-hidden />
-            <span className="text-sm">Bild wird geladen …</span>
+            <span className="text-sm">{loadError ? 'Bild konnte nicht geladen werden.' : 'Bild wird geladen …'}</span>
           </div>
         )}
         <img
+          ref={imgRef}
           key={imageId}
           src={url}
           alt="Mood-Skala, Raster aus 9 Feldern"
+          decoding="async"
           onLoad={() => setLoaded(true)}
+          onError={() => setLoadError(true)}
           className={cx('h-full w-full object-contain transition-opacity duration-150 motion-reduce:transition-none', !loaded && 'opacity-0')}
         />
         {loaded && image && (
@@ -170,15 +197,13 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
               </>
             )}
           </span>
-          <button type="button" onClick={reroll} className={cx('h-10 shrink-0 px-3.5 text-sm lg:hidden', BTN_SECONDARY)}>
-            <Dices className="h-[18px] w-[18px]" aria-hidden /> Zufällig wählen
-          </button>
+          {rerollButton('shrink-0 lg:hidden')}
         </div>
         <div className="flex gap-2 lg:flex-wrap">
           <button
             type="button"
             disabled={!loaded}
-            onClick={() => download().then(() => flash('download'))}
+            onClick={() => void download().then((ok) => ok && flash('download'))}
             className={cx('h-10 flex-1 text-sm duration-200 lg:flex-none lg:px-4', BTN_TERTIARY, done === 'download' && 'text-emerald-700')}
           >
             {done === 'download' ? <Check className="h-[18px] w-[18px]" aria-hidden /> : <Download className="h-[18px] w-[18px]" aria-hidden />}
@@ -201,9 +226,7 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
             )}
             {done === 'copy' ? 'Kopiert' : done === 'copyFallback' ? 'Heruntergeladen' : 'Bild kopieren'}
           </button>
-          <button type="button" onClick={reroll} className={cx('h-10 px-3.5 text-sm max-lg:hidden', BTN_SECONDARY)}>
-            <Dices className="h-[18px] w-[18px]" aria-hidden /> Zufällig wählen
-          </button>
+          {rerollButton('max-lg:hidden')}
         </div>
       </div>
 
@@ -237,7 +260,7 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
       {saved !== null && (
         <div className="mt-4 flex items-center justify-between gap-3" aria-live="polite">
           <span className="inline-flex items-center gap-2 font-semibold text-emerald-700">
-            <Check className="h-5 w-5" aria-hidden /> Gespeichert: {saved} von 9
+            <Check className="h-5 w-5" aria-hidden /> Gespeichert: {saved.value} von 9
           </span>
           <button type="button" onClick={close} className={cx('h-11 px-4 text-base', BTN_TERTIARY)}>
             Schließen
@@ -247,9 +270,12 @@ const MoodCheckBody = ({ date, iso, imageId, initialValue, onImageChange, onSave
 
       <button
         type="button"
-        disabled={selected === null || selected === saved}
+        disabled={selected === null || (saved?.value === selected && saved?.imageId === imageId)}
         onClick={save}
-        className={cx('mt-4 h-12 w-full text-base', selected === null || selected === saved ? BTN_DISABLED : BTN_PRIMARY)}
+        className={cx(
+          'mt-4 h-12 w-full text-base',
+          selected === null || (saved?.value === selected && saved?.imageId === imageId) ? BTN_DISABLED : BTN_PRIMARY
+        )}
       >
         {selected === null ? 'Stimmung speichern' : `Stimmung ${selected} speichern`}
       </button>

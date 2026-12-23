@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AppShell } from './modules/ui/AppShell';
+import { ErrorBoundary } from './modules/ui/ErrorBoundary';
 import { initMoodLibrary } from './modules/mood/moodLibrary';
 import './index.css';
 
@@ -9,7 +10,9 @@ import './index.css';
 initMoodLibrary().finally(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <AppShell />
+      <ErrorBoundary>
+        <AppShell />
+      </ErrorBoundary>
     </StrictMode>
   )
 );

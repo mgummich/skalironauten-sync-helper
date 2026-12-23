@@ -1,6 +1,12 @@
 import { MOOD_SCALES, MOOD_SCALE_ENTRIES, LEGACY_MOOD_IDS } from './moodManifest';
-import { allBlobKeys, allBlobs, deleteBlob, putBlob } from './moodBlobs';
-import { store, readList, readMoodEntries } from '../data/storage';
+import { allBlobEntries, deleteBlob, putBlob } from './moodBlobs';
+import {
+  clearReferencesToImageId,
+  migrateLegacyMoodIds,
+  readCustomMoodMeta,
+  readMoodEntries,
+  writeCustomMoodMeta
+} from '../data/storage';
 
 export interface MoodImage {
   id: string;
@@ -18,16 +24,18 @@ export interface MoodUsage {
   value: number;
 }
 
-const CUSTOM_KEY = 'moodImages';
+const readCustom = () => readCustomMoodMeta<MoodImage>();
 
-const readCustom = () => readList<MoodImage>(CUSTOM_KEY);
-
-const writeCustom = (images: MoodImage[]): void => {
-  store.setItem(CUSTOM_KEY, JSON.stringify(images));
-  sorted = null;
+const writeCustom = (images: MoodImage[]): boolean => {
+  const ok = writeCustomMoodMeta(images);
+  if (ok) {
+    sorted = null;
+    byId = null;
+  }
+  return ok;
 };
 
-// id -> object URL for uploaded images, filled once by initMoodLibrary().
+// id -> object URL for uploaded images, hydrated by initMoodLibrary().
 const customUrls = new Map<string, string>();
 
 const BUILT_INS: MoodImage[] = MOOD_SCALE_ENTRIES.map(({ id, title, category, width, height }) => ({
@@ -39,43 +47,30 @@ const BUILT_INS: MoodImage[] = MOOD_SCALE_ENTRIES.map(({ id, title, category, wi
   builtIn: true
 }));
 
-function migrateLegacyIds(): void {
-  const fix = (id: string | null) => (id && LEGACY_MOOD_IDS[id]) || null;
-  for (let i = store.length - 1; i >= 0; i--) {
-    const key = store.key(i)!;
-    if (key.startsWith('moodPick:') || key.startsWith('moodDraw:')) {
-      const next = fix(store.getItem(key));
-      if (next) store.setItem(key, next);
-    } else if (key.startsWith('mood:')) {
-      try {
-        const mood = JSON.parse(store.getItem(key) || '');
-        const next = fix(mood?.imageId);
-        if (next) store.setItem(key, JSON.stringify({ ...mood, imageId: next }));
-      } catch {
-        /* malformed entry: leave it alone */
-      }
-    }
-  }
-  const recent = readList<string>('moodRecent').map((id) => LEGACY_MOOD_IDS[id] ?? id);
-  if (recent.length) store.setItem('moodRecent', JSON.stringify(recent));
-}
-
 /**
- * Reads the uploaded blobs into object URLs and drops orphans (blobs whose metadata is
- * gone, e.g. after the user cleared localStorage only). Call once before rendering.
+ * Hydrates uploaded blobs into object URLs and drops orphans (blobs whose metadata is
+ * gone, e.g. after clearing localStorage only). Skips IndexedDB on the critical startup
+ * path when no custom image metadata exists.
  */
 export async function initMoodLibrary(): Promise<void> {
-  migrateLegacyIds();
+  migrateLegacyMoodIds(LEGACY_MOOD_IDS);
   const custom = readCustom();
+  if (custom.length === 0) return;
+
+  const expectedIds = new Set(custom.map((c) => c.id));
   try {
-    const [keys, blobs] = await Promise.all([allBlobKeys(), allBlobs()]);
-    keys.forEach((key, i) => {
-      const id = String(key);
-      if (custom.some((c) => c.id === id)) customUrls.set(id, URL.createObjectURL(blobs[i]));
-      else void deleteBlob(id);
-    });
+    const entries = await allBlobEntries();
+    for (const [id, blob] of entries) {
+      if (expectedIds.has(id)) {
+        const prev = customUrls.get(id);
+        if (prev) URL.revokeObjectURL(prev);
+        customUrls.set(id, URL.createObjectURL(blob));
+      } else {
+        void deleteBlob(id).catch(() => {});
+      }
+    }
   } catch (e) {
-    // Without the blobs we can't tell orphans from images: keep the metadata untouched.
+    // Without the blobs we can't distinguish orphans from valid uploads: keep metadata untouched.
     console.error('mood image store unavailable', e);
     return;
   }
@@ -124,8 +119,27 @@ export async function addMoodImage(
 ): Promise<MoodImage> {
   const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   await putBlob(id, file);
-  customUrls.set(id, URL.createObjectURL(file));
+  const url = URL.createObjectURL(file);
   const image: MoodImage = { id, builtIn: false, addedAt: Date.now(), ...meta };
-  writeCustom([...readCustom(), image]);
+  if (!writeCustom([...readCustom(), image])) {
+    URL.revokeObjectURL(url);
+    void deleteBlob(id).catch(() => {});
+    throw new Error('localStorage write failed for moodImages');
+  }
+  customUrls.set(id, url);
   return image;
+}
+
+/** Deletes a user-uploaded mood image, freeing its IndexedDB blob and object URL. */
+export async function removeMoodImage(id: string): Promise<void> {
+  const existing = getMoodImage(id);
+  if (!existing || existing.builtIn) return;
+  const url = customUrls.get(id);
+  if (url) {
+    URL.revokeObjectURL(url);
+    customUrls.delete(id);
+  }
+  writeCustom(readCustom().filter((c) => c.id !== id));
+  clearReferencesToImageId(id);
+  await deleteBlob(id).catch(() => {});
 }

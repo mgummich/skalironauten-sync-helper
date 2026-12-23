@@ -1,44 +1,14 @@
+/**
+ * Stage 3 of the monthly action-day refresh pipeline:
+ * Merges new entries from `aktionstage_gesamt_pruefung.md` into `aktionstage.json`,
+ * preserving curated existing descriptions/regions while dropping scraper site-page junk.
+ */
 import { readFile, writeFile } from 'node:fs/promises';
-import { SITE_PAGE } from './kuriose.mjs';
+import { isKurioseSitePage } from './kuriose.mjs';
+import { prepareName, sameEnoughPrepared } from './lib/match.mjs';
 
 const JSON_FILE = new URL('../aktionstage.json', import.meta.url);
 const REVIEW_FILE = new URL('../aktionstage_gesamt_pruefung.md', import.meta.url);
-
-function normalize(value = '') {
-  return value
-    .toLocaleLowerCase('de-DE')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/ß/g, 'ss')
-    .replace(/&/g, ' und ')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .replace(/\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\b/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function tokens(value) {
-  return new Set(normalize(value).split(' ').filter((x) => x.length > 1));
-}
-
-function similarity(a, b) {
-  const A = tokens(a);
-  const B = tokens(b);
-  if (!A.size || !B.size) return 0;
-  let overlap = 0;
-  for (const x of A) if (B.has(x)) overlap++;
-  return overlap / Math.max(A.size, B.size);
-}
-
-function sameEnough(a, b) {
-  const A = normalize(a);
-  const B = normalize(b);
-  if (!A || !B) return false;
-  if (A === B) return true;
-  if (A.length >= 8 && B.length >= 8 && (A.includes(B) || B.includes(A))) return true;
-  return similarity(a, b) >= 0.8;
-}
 
 function parseReview(md) {
   const lines = md.split(/\r?\n/);
@@ -55,7 +25,7 @@ function parseReview(md) {
         name: header[3].trim(),
         status: header[4]?.trim() ?? '',
         welcher: null,
-        kuriose: null,
+        kuriose: null
       };
       continue;
     }
@@ -85,7 +55,7 @@ function makeNew(entry) {
     month: entry.month,
     day: entry.day,
     beschreibung: `${isKurioseOnly ? 'Kurioser ' : ''}Gedenk- und Aktionstag (${entry.name}).`,
-    quelle: source,
+    quelle: source
   };
 }
 
@@ -96,34 +66,38 @@ if (review.length < 2500) {
   throw new Error(`Unified review parse unexpectedly small: ${review.length}`);
 }
 
-const isSitePage = (url) => {
-  if (!url) return false;
-  const u = new URL(url);
-  return u.hostname.endsWith('kuriose-feiertage.de') && SITE_PAGE.test(u.pathname);
-};
-
-// Also drops site pages (Datenschutz, Newsletter, ...) that older scrapes let in as days.
-const merged = existing.filter((x) => !isSitePage(x.quelle));
+// Drop site pages (Datenschutz, Newsletter, ...) that older scrapes let in as days.
+const merged = existing.filter((x) => !isKurioseSitePage(x.quelle));
 const removed = existing.length - merged.length;
+
+// Index by month-day with precomputed normalized tokens for O(1) bucket lookups.
+const byDate = new Map();
+const addIndexed = (entry, prepared = prepareName(entry.name)) => {
+  const key = `${entry.month}-${entry.day}`;
+  const bucket = byDate.get(key);
+  if (bucket) bucket.push(prepared);
+  else byDate.set(key, [prepared]);
+};
+for (const entry of merged) addIndexed(entry);
+
 let added = 0;
 let preserved = 0;
 
 for (const candidate of review) {
-  if (isSitePage(candidate.kuriose)) continue;
-  const matches = merged.filter((x) => x.month === candidate.month && x.day === candidate.day);
-  if (matches.some((x) => sameEnough(x.name, candidate.name))) {
+  if (isKurioseSitePage(candidate.kuriose)) continue;
+  const bucket = byDate.get(`${candidate.month}-${candidate.day}`) || [];
+  const candidatePrep = prepareName(candidate.name);
+  if (bucket.some((existingPrep) => sameEnoughPrepared(existingPrep, candidatePrep))) {
     preserved++;
     continue;
   }
-  merged.push(makeNew(candidate));
+  const created = makeNew(candidate);
+  merged.push(created);
+  addIndexed(created, candidatePrep);
   added++;
 }
 
-merged.sort((a, b) =>
-  a.month - b.month ||
-  a.day - b.day ||
-  a.name.localeCompare(b.name, 'de')
-);
+merged.sort((a, b) => a.month - b.month || a.day - b.day || a.name.localeCompare(b.name, 'de'));
 
 await writeFile(JSON_FILE, `${JSON.stringify(merged, null, 2)}\n`);
 console.log(`Existing entries: ${existing.length}`);

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Search, Upload } from 'lucide-react';
-import { getMoodImages, getMoodImageUrl, getMoodUsage, MoodImage, MoodUsage } from './moodLibrary';
+import { getMoodImages, getMoodImageUrl, getMoodUsage, removeMoodImage, MoodImage, MoodUsage } from './moodLibrary';
 import { MoodDetailSheet } from './MoodDetailSheet';
 import { MoodUploadSheet } from './MoodUploadSheet';
-import { cx, BADGE_AMBER, BTN_PRIMARY, BTN_SECONDARY, CARD, FOCUS, INPUT } from '../ui/cls';
+import { cx, BADGE_AMBER, BTN_SECONDARY, CARD, FOCUS, INPUT } from '../ui/cls';
 
 type Filter = 'all' | 'unused' | 'used' | 'own';
 
@@ -32,17 +32,17 @@ export const MoodsView = ({ onChooseForToday }: Props) => {
   const [filter, setFilter] = useState<Filter>('all');
   const [detail, setDetail] = useState<MoodImage | null>(null);
   const [upload, setUpload] = useState(false);
-  // Bumped after an upload so the gallery re-reads the library.
+  // Bumped after an upload or delete so the gallery re-reads the library.
   const [revision, setRevision] = useState(0);
 
-  const { images, usage } = useMemo(
-    () => ({ images: getMoodImages(), usage: getMoodUsage() }),
-    [revision]
-  );
-
-  const counts = Object.fromEntries(
-    FILTERS.map((f) => [f.id, images.filter((i) => f.match(i, usage.get(i.id)?.length ?? 0)).length])
-  );
+  const { images, usage, counts } = useMemo(() => {
+    const imgs = getMoodImages();
+    const usg = getMoodUsage();
+    const cnts = Object.fromEntries(
+      FILTERS.map((f) => [f.id, imgs.filter((i) => f.match(i, usg.get(i.id)?.length ?? 0)).length])
+    ) as Record<Filter, number>;
+    return { images: imgs, usage: usg, counts: cnts };
+  }, [revision]);
 
   const active = FILTERS.find((f) => f.id === filter)!;
   const needle = q.trim().toLowerCase();
@@ -88,11 +88,15 @@ export const MoodsView = ({ onChooseForToday }: Props) => {
         </div>
 
         <div className="hidden flex-1 lg:block" />
-        <button type="button" onClick={() => setUpload(true)} className={cx('h-10 px-3.5 text-sm lg:hidden', BTN_SECONDARY)}>
-          <Upload className="h-4 w-4" aria-hidden /> Hochladen
-        </button>
-        <button type="button" onClick={() => setUpload(true)} className={cx('hidden h-11 px-[18px] lg:inline-flex', BTN_PRIMARY)}>
-          <Upload className="h-5 w-5" aria-hidden /> Hochladen
+        <button
+          type="button"
+          onClick={() => setUpload(true)}
+          className={cx(
+            'h-10 px-3.5 text-sm lg:h-11 lg:border-red-600 lg:bg-red-600 lg:px-[18px] lg:text-base lg:text-white lg:hover:bg-red-700',
+            BTN_SECONDARY
+          )}
+        >
+          <Upload className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden /> Hochladen
         </button>
       </div>
 
@@ -119,7 +123,10 @@ export const MoodsView = ({ onChooseForToday }: Props) => {
                   <img
                     src={getMoodImageUrl(image.id)}
                     alt=""
+                    width={image.width}
+                    height={image.height}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full bg-slate-100 object-cover"
                   />
                   <span className="flex w-full flex-col items-start gap-1.5 p-3">
@@ -138,6 +145,14 @@ export const MoodsView = ({ onChooseForToday }: Props) => {
           image={detail}
           usage={usage.get(detail.id) ?? []}
           onChoose={() => onChooseForToday(detail.id)}
+          onDelete={
+            detail.builtIn
+              ? undefined
+              : async () => {
+                  await removeMoodImage(detail.id);
+                  setRevision((r) => r + 1);
+                }
+          }
           onClose={() => setDetail(null)}
         />
       )}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#dc2626" />
@@ -236,7 +237,7 @@
       <span class="chip emerald">Kein Backend</span>
       <span class="chip">React 19 + Vite 8</span>
       <span class="chip">Tailwind v4</span>
-      <span class="chip">930 Aktionstage</span>
+      <span class="chip">3.353 Aktionstage</span>
       <span class="chip">273 Mood-Bilder</span>
       <span class="chip amber">Nur im Browser</span>
     </div>
@@ -302,7 +303,7 @@
         wenn es der erste Arbeitstag der Woche ist. Wochenenden und bundesweite Feiertage sind grau,
         heute hat einen dunklen Rahmen.</li>
       <li><b>Filter</b> — Suche nach Namen, Kategorie-Chips und ein Regions-Picker mit Type-ahead
-        (227 Regionen). Die Filter wirken auch auf die Zähler in den Zellen.</li>
+        (220 Regionen). Die Filter wirken auch auf die Zähler in den Zellen und auf das Tag-Detail.</li>
       <li>Ein Tag antippen öffnet seine Liste; <i>Im Standup anzeigen</i> springt mit genau diesem
         Eintrag zurück in die Heute-Ansicht.</li>
     </ul>
@@ -328,17 +329,18 @@
     </ul>
 
     <div class="note amber">
-      <p><b>Wo liegen meine Daten?</b> Ausschließlich im Browser dieses Geräts — es gibt keinen Server
-      und keine Synchronisierung. Auf der öffentlichen Pages-Version verschwindet alles mit dem
-      Schließen des Tabs; lokal bleibt es erhalten. Ein anderer Browser oder ein
-      anderes Gerät sieht deshalb nichts von den eigenen Stimmungen.</p>
+      <p><b>Wo liegen meine Daten?</b> Ausschließlich im Browser dieses Geräts in
+      <code>localStorage</code> (und hochgeladene Bilddateien in IndexedDB) — es gibt keinen Server
+      und keine Synchronisierung. Die Daten überstehen Browser-Neustarts und verschwinden erst,
+      wenn die Website-Daten gelöscht werden. Ein anderer Browser oder ein anderes Gerät sieht
+      deshalb nichts von den eigenen Stimmungen.</p>
     </div>
   </section>
 
   <section id="schnellstart">
     <h2><span class="n">03</span>Schnellstart</h2>
     <p>
-      Ab hier geht es um die Entwicklung. Vorausgesetzt wird <b>Node 24</b> — dieselbe Version,
+      Ab hier geht es um die Entwicklung. Vorausgesetzt wird <b>Node 26</b> — dieselbe Version,
       mit der CI und die Pages-Bereitstellung bauen.
     </p>
 <pre><code><span class="c"># Abhängigkeiten installieren</span>
@@ -353,10 +355,10 @@ npm run build
 <span class="c"># Build lokal prüfen</span>
 npm run preview</code></pre>
     <p>
-      <code>npm test</code> führt die Vitest-Suite aus. Getestet ist die reine Logik in
-      <code>src/modules/data/</code>: die Feiertags- und Arbeitstagsregeln in
-      <code>dateUtils.ts</code> und die Regionsnormalisierung in <code>normalizeRegion.ts</code>.
-      Komponententests gibt es bewusst keine.
+      <code>npm test</code> führt die Vitest-Suite aus. Getestet sind die Datenschicht in
+      <code>src/modules/data/</code> (Feiertage, Regionsnormalisierung, Storage, Datenintegrität, URL-Prüfung),
+      die Mood-Bibliothek und Ziehungslogik in <code>src/modules/mood/</code> sowie die Scraper-Parser
+      unter <code>scripts/</code>. Komponententests gibt es bewusst keine.
     </p>
     <p>
       Im Dev-Build sitzt oben eine schmale <b>DEV</b>-Leiste: Sie springt auf ein beliebiges Datum
@@ -380,7 +382,7 @@ npm run preview</code></pre>
         <ul>
           <li><code>dataLoader.ts</code> — importiert <code>aktionstage.json</code> und baut den Index nach Monat/Tag, ohne die Quelldaten zu verändern.</li>
           <li><code>dateUtils.ts</code> — Arbeitstag = Mo–Fr minus bundesweite Feiertage (Ostern wird berechnet), erster Arbeitstag der Woche / des Monats.</li>
-          <li><code>normalizeRegion.ts</code> — normalisiert die gescrapten Regionsnamen (227 Werte).</li>
+          <li><code>normalizeRegion.ts</code> — normalisiert gescrapte Regionsnamen (220 Werte).</li>
           <li><code>storage.ts</code> — einziger Ort, an dem Storage-Keys entstehen.</li>
         </ul>
       </div>
@@ -413,7 +415,7 @@ npm run preview</code></pre>
         <ul>
           <li><code>CalendarView.tsx</code> — Suche, Kategorie-Chips, Jahr-Umschalter.</li>
           <li><code>MonthGrid.tsx</code> — Montag-first-Raster; Zähler pro Zelle respektieren die Filter.</li>
-          <li><code>RegionPicker.tsx</code> — Combobox mit Type-ahead für 227 Regionen.</li>
+          <li><code>RegionPicker.tsx</code> — Filterliste mit Type-ahead und Pfeiltasten für 220 Regionen.</li>
           <li><code>DayDetailModal.tsx</code> — übergibt Datum + Eintragsindex an die Heute-Ansicht.</li>
         </ul>
       </div>
@@ -435,7 +437,7 @@ npm run preview</code></pre>
         <h3>Assets</h3>
         <p>Bleiben im Projekt-Root.</p>
         <ul>
-          <li><code>aktionstage.json</code> — rund 3.350 Einträge: Name, Datumsregel, Kategorie (4), Region (227), Beschreibung, Quell-URL (Wikipedia, welcher-tag-ist-heute.org oder kuriose-feiertage.de).</li>
+          <li><code>aktionstage.json</code> — 3.353 Einträge: Name, Monat/Tag, Kategorie (4), Region (220), Beschreibung, Quell-URL (Wikipedia, welcher-tag-ist-heute.org oder kuriose-feiertage.de).</li>
           <li><code>mood-scales/</code> — 273 Meme-Raster als WebP (<code>mood-001.webp</code> … <code>mood-273.webp</code>), bis 1200px breit. <code>mood-scales.json</code> beschreibt jedes Bild: <code>id</code>, <code>file</code>, <code>title</code>, <code>category</code>, Abmessungen und den früheren Dateinamen für die Migration. Die <code>id</code> ist die stabile Identität im Speicher.</li>
         </ul>
       </div>

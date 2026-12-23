@@ -19,24 +19,31 @@ interface SheetProps {
  */
 export const Sheet = ({ label, onClose, children, variant = 'sheet' }: SheetProps) => {
   const ref = useRef<HTMLDialogElement>(null);
+  const closedRef = useRef(false);
 
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
   }, []);
 
+  const notifyClose = () => {
+    if (closedRef.current) return;
+    closedRef.current = true;
+    onClose();
+  };
+
   // Don't rely on the native `close` event (not delivered in every embedded browser):
   // close the element (restores focus to the trigger) and unmount right away.
   const close = () => {
     ref.current?.close();
-    onClose();
+    notifyClose();
   };
 
   return (
     <dialog
       ref={ref}
       aria-label={label}
-      onClose={onClose}
+      onClose={notifyClose}
       onCancel={(e) => {
         e.preventDefault();
         close();

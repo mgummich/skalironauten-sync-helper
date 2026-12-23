@@ -13,13 +13,24 @@ export interface DailyTarget {
   entryIndex: number;
 }
 
+const VALID_TABS: readonly Tab[] = ['daily', 'calendar', 'moods'];
+
+function parseValidDateParam(param: string | null): Date {
+  if (!param || !/^\d{4}-\d{2}-\d{2}$/.test(param)) return new Date();
+  const parsed = parseISODate(param);
+  return !Number.isNaN(parsed.getTime()) && formatDateToISO(parsed) === param ? parsed : new Date();
+}
+
 export const AppShell = () => {
   const dateParam = new URLSearchParams(window.location.search).get('date');
   const [target, setTarget] = useState<DailyTarget>({
-    date: dateParam ? parseISODate(dateParam) : new Date(),
+    date: parseValidDateParam(dateParam),
     entryIndex: 0
   });
-  const [activeTab, setActiveTabState] = useState<Tab>(() => getUi().lastRoute);
+  const [activeTab, setActiveTabState] = useState<Tab>(() => {
+    const saved = getUi().lastRoute;
+    return VALID_TABS.includes(saved) ? saved : 'daily';
+  });
   // Set when the gallery hands an image over; DailyView opens the Mood Check once and clears it.
   const [moodRequest, setMoodRequest] = useState(false);
 

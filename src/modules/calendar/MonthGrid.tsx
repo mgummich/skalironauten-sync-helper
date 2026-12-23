@@ -1,5 +1,6 @@
+import { memo } from 'react';
 import { entriesForDate, Filters } from '../data/dataLoader';
-import { isWorkday, isFirstWorkdayOfWeek, isToday, isSameDay, getGermanMonth } from '../data/dateUtils';
+import { isWorkday, isFirstWorkdayOfWeek, isSameDay, getGermanMonth, formatDayMonthLong } from '../data/dateUtils';
 import { cx, FOCUS } from '../ui/cls';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 
 const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
-export const MonthGrid = ({ year, monthIndex, filters, selectedDate, size, showTitle, onSelectDay }: Props) => {
+export const MonthGrid = memo(({ year, monthIndex, filters, selectedDate, size, showTitle, onSelectDay }: Props) => {
   const startOffset = (new Date(year, monthIndex, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
   const cells: (Date | null)[] = [
@@ -22,6 +23,7 @@ export const MonthGrid = ({ year, monthIndex, filters, selectedDate, size, showT
     ...Array.from({ length: daysInMonth }, (_, i) => new Date(year, monthIndex, i + 1))
   ];
   const cellH = size === 'mobile' ? 'h-14' : 'h-12';
+  const now = new Date();
 
   return (
     <div>
@@ -36,12 +38,12 @@ export const MonthGrid = ({ year, monthIndex, filters, selectedDate, size, showT
           if (!d) return <div key={`e${i}`} className={cellH} />;
           const count = entriesForDate(d, filters).length;
           const selected = selectedDate ? isSameDay(d, selectedDate) : false;
-          const today = isToday(d);
+          const today = isSameDay(d, now);
           return (
             <button
               key={d.getDate()}
               type="button"
-              aria-label={`${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}, ${count} Aktionstage`}
+              aria-label={`${formatDayMonthLong(d)}, ${count} Aktionstage`}
               aria-pressed={selected}
               onClick={() => onSelectDay(d)}
               className={cx(
@@ -70,4 +72,4 @@ export const MonthGrid = ({ year, monthIndex, filters, selectedDate, size, showT
       </div>
     </div>
   );
-};
+});

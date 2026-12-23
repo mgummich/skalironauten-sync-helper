@@ -39,17 +39,19 @@ export const DailyView = ({ target, onDateChange, openMoodRequest, onMoodRequest
   const [mood, setMood] = useState(() => getMood(iso));
   const [moodOpen, setMoodOpen] = useState<string | null>(null); // image id while open
 
+  const safeIndex = Math.min(entryIndex, Math.max(0, entries.length - 1));
+
   useEffect(() => {
     setEntryIndex(Math.min(target.entryIndex, Math.max(0, entries.length - 1)));
     setMood(getMood(iso));
     setMoodOpen(null);
-  }, [iso, target]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [iso, target, entries.length]);
 
   useEffect(() => {
     if (!openMoodRequest) return;
     setMoodOpen(getPendingDraw(iso));
     onMoodRequestHandled();
-  }, [openMoodRequest]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [openMoodRequest, iso, onMoodRequestHandled]);
 
   // "Ändern" re-opens the saved check with its own image; "Zufällig wählen" in the dialog still rerolls.
   const openMood = () => setMoodOpen(mood ? mood.imageId : getPendingDraw(iso));
@@ -93,7 +95,7 @@ export const DailyView = ({ target, onDateChange, openMoodRequest, onMoodRequest
         </div>
       </section>
 
-      <AktionstagCard date={date} entries={entries} index={entryIndex} onIndexChange={setEntryIndex} onNavigateDate={onDateChange} />
+      <AktionstagCard date={date} entries={entries} index={safeIndex} onIndexChange={setEntryIndex} onNavigateDate={onDateChange} />
 
       <section aria-label="Mood Check" className={cx('p-4 lg:mx-auto lg:max-w-[560px]', mood ? CARD : CARD_RAISED)}>
           {mood ? (
