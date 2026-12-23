@@ -7,6 +7,7 @@ import { cx, BTN_DISABLED, BTN_ICON, BTN_PRIMARY, FOCUS, INPUT } from '../ui/cls
 
 const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+const MAX_DIMENSION = 2400;
 
 interface Props {
   onAdded: () => void;
@@ -14,10 +15,38 @@ interface Props {
 }
 
 interface Picked {
-  file: File;
+  blob: Blob;
+  name: string;
   url: string;
   width: number;
   height: number;
+}
+
+/**
+ * Decodes and re-encodes an uploaded image through an offscreen <canvas>.
+ * Guarantees browser-generated raster bytes (stripping metadata/polyglot content and
+ * severing raw DOM File dataflow into blob: URLs) while capping dimensions at 2400 px.
+ */
+async function rasterizeUpload(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height, 1));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('2D canvas unavailable');
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    const mime = file.type === 'image/png' ? 'image/png' : 'image/webp';
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Image encoding failed'))), mime, 0.9);
+    });
+    return { blob, width, height };
+  } finally {
+    bitmap.close();
+  }
 }
 
 export const MoodUploadSheet = (props: Props) => (
@@ -29,6 +58,7 @@ export const MoodUploadSheet = (props: Props) => (
 const Body = ({ onAdded }: Props) => {
   const close = useSheetClose();
   const fileInput = useRef<HTMLInputElement>(null);
+  const pickSeq = useRef(0);
   const [picked, setPicked] = useState<Picked | null>(null);
   const pickedUrlRef = useRef<string | null>(null);
   const [title, setTitle] = useState('');
@@ -47,7 +77,7 @@ const Body = ({ onAdded }: Props) => {
     []
   );
 
-  const pick = (file: File | undefined) => {
+  const pick = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
     if (!ALLOWED_TYPES.has(file.type)) {
@@ -58,19 +88,21 @@ const Body = ({ onAdded }: Props) => {
       setError('Die Datei ist größer als 15 MB. Bitte ein kleineres Bild wählen.');
       return;
     }
-    const url = URL.createObjectURL(file);
-    const probe = new Image();
-    probe.onerror = () => {
-      URL.revokeObjectURL(url);
-      setError('Dieses Bild kann der Browser nicht öffnen. Bitte PNG, JPG, WebP oder GIF wählen.');
-    };
-    probe.onload = () => {
+    const seq = ++pickSeq.current;
+    const name = file.name;
+    try {
+      const { blob, width, height } = await rasterizeUpload(file);
+      if (seq !== pickSeq.current) return;
+      const url = URL.createObjectURL(blob);
       setPicked((prev) => {
         if (prev) URL.revokeObjectURL(prev.url);
-        return { file, url, width: probe.naturalWidth, height: probe.naturalHeight };
+        return { blob, name, url, width, height };
       });
-    };
-    probe.src = url;
+    } catch {
+      if (seq === pickSeq.current) {
+        setError('Dieses Bild kann der Browser nicht öffnen. Bitte PNG, JPG, WebP oder GIF wählen.');
+      }
+    }
   };
 
   const submit = async () => {
@@ -78,9 +110,9 @@ const Body = ({ onAdded }: Props) => {
     setBusy(true);
     setError(null);
     try {
-      await addMoodImage(picked.file, {
+      await addMoodImage(picked.blob, {
         title: title.trim(),
-        sourceUrl: sourceUrl.trim() || undefined,
+        sourceUrl: safeHttpUrl(sourceUrl) ?? undefined,
         width: picked.width,
         height: picked.height
       });
@@ -112,7 +144,7 @@ const Body = ({ onAdded }: Props) => {
         accept="image/png,image/jpeg,image/webp,image/gif"
         className="sr-only"
         onChange={(e) => {
-          pick(e.target.files?.[0]);
+          void pick(e.target.files?.[0]);
           e.target.value = '';
         }}
       />
@@ -121,7 +153,7 @@ const Body = ({ onAdded }: Props) => {
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
           <img src={picked.url} alt="" className="h-full w-full object-contain" />
           <span className="absolute bottom-2 left-2 inline-flex h-7 max-w-[60%] items-center truncate rounded border border-slate-300 bg-white/90 px-2.5 text-sm text-slate-700">
-            {picked.file.name} · {picked.width} × {picked.height}
+            {picked.name} · {picked.width} × {picked.height}
           </span>
           <button
             type="button"
